@@ -1,14 +1,15 @@
 import "./globals.css";
-import { Unbounded, Manrope, JetBrains_Mono } from "next/font/google";
+import { Archivo, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import ShopProvider from "../components/ShopProvider";
 import ThemeProvider, { themeBootScript } from "../components/ThemeProvider";
 import { SiteHeader, SiteFooter } from "../components/SiteShell";
 
-// Three families, one job each (brand manual, ch. 13): Unbounded for the name,
-// headlines and product names; Manrope for text and interface; JetBrains Mono
-// for versions, resource names and labels.
-const unbounded = Unbounded({ subsets: ["latin"], weight: ["400", "800"], variable: "--font-unbounded", display: "swap" });
-const manrope = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-manrope", display: "swap" });
+// Typography from the «gente-arch-OK» document: Archiv Grotesk for headlines,
+// buttons and menus (Archivo from Google Fonts stands in until the licensed
+// files arrive), IBM Plex Sans for text and interface, JetBrains Mono for
+// versions, resource names and labels.
+const archivo = Archivo({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-archivo", display: "swap" });
+const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-plex", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", weight: ["400", "500"] });
 
 export const metadata = {
@@ -23,5 +24,5 @@ export const metadata = {
 export const viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#F5F4F0" }, { media: "(prefers-color-scheme: dark)", color: "#0A0A0C" }], width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }) {
-  return <html lang="es" className={`${unbounded.variable} ${manrope.variable} ${mono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeBootScript }}/></head><body><ThemeProvider><ShopProvider><a className="skipLink" href="#contenido">Saltar al contenido</a><SiteHeader/>{children}<SiteFooter/></ShopProvider></ThemeProvider></body></html>;
+  return <html lang="es" className={`${archivo.variable} ${plex.variable} ${mono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeBootScript }}/></head><body><ThemeProvider><ShopProvider><a className="skipLink" href="#contenido">Saltar al contenido</a><SiteHeader/>{children}<SiteFooter/></ShopProvider></ThemeProvider></body></html>;
 }

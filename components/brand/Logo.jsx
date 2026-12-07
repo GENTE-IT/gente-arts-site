@@ -1,35 +1,32 @@
 /*
- * Logo oficial de GENTE.ARTS: lettering «gente» con «.arts» y la dupla a color con las cuatro bandas.
- * Se sirve como imagen desde public/brand: positivo (tinta Noche) sobre fondos claros, negativo (tinta
- * blanca) sobre oscuros; el isotipo es el mismo en ambos. `x` es la unidad (px o cualquier longitud CSS)
- * y cada versión escala con su factor (--logo-k) para que un mismo `x` dé tamaños coherentes.
+ * Logo GENTE.ARTS (documento «gente-arch-OK»): lettering GENTE / ≡ARTS y la silueta de la dupla,
+ * uno señalando al cielo. Los vectores viven en public/brand/*.svg y se pintan como máscara CSS con
+ * background currentColor, así el mismo archivo sirve en positivo (tinta Noche sobre claro), en
+ * negativo (Coral sobre Noche, la primera pareja del documento) y sobre fotografía (blanco).
+ * `x` es la unidad (px o cualquier longitud CSS): la altura de cada versión es x·k.
  *
- *   horizontal — dupla a la derecha del nombre (cabecera, tarjetas)
- *   principal  — dupla encima del nombre (pie, portadas)
- *   isotipo    — solo la dupla (estados vacíos, 404, decoración)
+ *   marca    — lettering + silueta a la derecha (cabecera, pie)
+ *   wordmark — solo el lettering (tarjetas, espacios estrechos)
+ *   silueta  — solo la dupla (portada, 404, estados vacíos)
  *
- * `on`: "auto" sigue el tema (data-theme); "dark" o "light" fuerzan la tinta cuando el fondo no depende
- * del tema (p. ej. una fotografía). No se redibuja ni se recompone: cualquier otra versión es otra imagen.
+ * `on`: "auto" sigue el tema; "light" / "dark" fuerzan la tinta de ese tema; "photo" es blanco sobre imagen.
  */
-const ASSETS = {
-  horizontal: { light: "/brand/logo-horizontal-positivo.png", dark: "/brand/logo-horizontal-negativo.png", k: 2 },
-  principal: { light: "/brand/logo-principal-positivo.png", dark: "/brand/logo-principal-negativo.png", k: 5 },
-  isotipo: { light: "/brand/isotipo.png", dark: "/brand/isotipo.png", k: 3 },
+export const MARKS = {
+  marca: { file: "/brand/marca.svg", w: 387.5, h: 204.3, k: 2 },
+  wordmark: { file: "/brand/wordmark.svg", w: 298.9, h: 94.4, k: 1 },
+  silueta: { file: "/brand/silueta.svg", w: 263.1, h: 363.3, k: 3 },
 };
+const ALIAS = { horizontal: "marca", principal: "marca", isotipo: "silueta" };
 
-export default function Logo({ variant = "horizontal", x = 28, on = "auto", className = "", title = "GENTE.ARTS" }) {
-  const asset = ASSETS[variant] ?? ASSETS.horizontal;
-  const style = { "--x-base": typeof x === "number" ? `${x}px` : x, "--logo-k": asset.k };
+export default function Logo({ variant = "marca", x = 28, on = "auto", className = "", title = "GENTE.ARTS" }) {
+  const key = ALIAS[variant] ?? variant;
+  const mark = MARKS[key] ?? MARKS.marca;
+  const style = { "--x-base": typeof x === "number" ? `${x}px` : x, "--logo-k": mark.k, "--logo-ratio": mark.w / mark.h, "--logo-mask": `url(${mark.file})` };
   const a11y = title ? { role: "img", "aria-label": title } : { "aria-hidden": true };
-  const classes = `logo logo-${variant} ${on === "auto" ? "" : `logo-on-${on}`} ${className}`;
-  return <span className={classes} style={style} {...a11y}>
-    {variant === "isotipo"
-      ? <img src={asset.light} alt="" className="logoImg" draggable={false}/>
-      : <><img src={asset.light} alt="" className="logoImg logoImgLight" draggable={false}/><img src={asset.dark} alt="" className="logoImg logoImgDark" draggable={false}/></>}
-  </span>;
+  return <span className={`logo logo-${key} ${on === "auto" ? "" : `logo-on-${on}`} ${className}`} style={style} {...a11y}><i className="logoMark"/></span>;
 }
 
-/** Logo pequeño en línea (tarjetas): la versión horizontal a altura de texto. `mono` = siempre tinta blanca. */
+/** Lettering pequeño en línea (tarjetas), a altura de texto. `mono` = siempre blanco, para ir sobre fotografía. */
 export function Wordmark({ className = "", mono = false }) {
-  return <Logo variant="horizontal" x=".55em" on={mono ? "dark" : "auto"} className={className} title=""/>;
+  return <Logo variant="wordmark" x="2.1em" on={mono ? "photo" : "auto"} className={className} title=""/>;
 }

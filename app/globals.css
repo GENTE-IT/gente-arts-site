@@ -10,8 +10,10 @@
   color-scheme: light;
   --pad: clamp(22px, 5.3vw, 88px); --radius: 12px; --radius-sm: 8px; --card-radius: 16px; --raya-h: clamp(8px, 1vw, 14px);
   --ease: cubic-bezier(.22,.68,0,1.01); --ease-out: cubic-bezier(.16,1,.3,1);
-  --font-display: var(--font-unbounded), "Unbounded", "Arial Black", sans-serif;
-  --font-body: var(--font-manrope), "Manrope", Arial, system-ui, sans-serif;
+  /* Tipografía (gente-arch-OK): Archiv Grotesk en titulares, botones y menús (Archivo como sustituto hasta tener la licencia); IBM Plex Sans en texto e interfaz */
+  --font-display: var(--font-archivo), "Archiv Grotesk", "Archivo", Arial, sans-serif;
+  --font-body: var(--font-plex), "IBM Plex Sans", Arial, system-ui, sans-serif;
+  --logo-ink: var(--ink);
   /* Escala (cap. 13): Display 56/60 · H1 36/40 · H2 24/30 · H3 18/24 · Cuerpo 16/26 · Pequeño 13/18 · Etiqueta 11/14 */
   --text-display: clamp(38px, 4.4vw, 56px); --text-h1: clamp(30px, 3vw, 36px); --text-h2: 24px; --text-h3: 18px; --text-body: 16px; --text-small: 13px; --text-label: 11px;
   --text-mark: var(--text-display); --text-title-xl: var(--text-display); --text-title: var(--text-h1); --text-title-sm: var(--text-h2); --text-subtitle: var(--text-h3); --text-data: var(--text-small);
@@ -30,9 +32,9 @@ button, input, select { border-radius: 0; }
 a, button { touch-action: manipulation; }
 :focus-visible { outline: 2px solid var(--ambar); outline-offset: 5px; border-radius: 4px; }
 h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.025em; text-wrap: balance; line-height: 1.1; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; text-wrap: balance; line-height: 1.1; }
 .catalogHeroCopy h1, .support h2, .helpIntro h1, .manifestoText { letter-spacing: -.03em; line-height: 1.07; }
-h3 { font-weight: 800; letter-spacing: -.02em; line-height: 1.3; }
+h3 { font-weight: 700; letter-spacing: -.015em; line-height: 1.3; }
 code { font-family: var(--font-mono); font-size: .92em; }
 svg { flex-shrink: 0; }
 img { display: block; }
@@ -43,7 +45,6 @@ main { min-height: 50vh; }
 .skipLink:focus { transform: none; }
 
 /* Brand atoms */
-.logo { display: block; }
 .figures { display: block; }
 .stripes { display: inline-flex; flex-direction: column; gap: calc(var(--stripes-size, 28px) * .08); width: var(--stripes-size, 28px); flex-shrink: 0; }
 .stripes i { display: block; height: calc(var(--stripes-size, 28px) * .2); border-radius: 2px; background: var(--coral); }
@@ -67,7 +68,7 @@ main { min-height: 50vh; }
 .splitWord { will-change: transform; }
 
 /* Buttons */
-.button { display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding: 12px 20px; border: 1px solid transparent; font-family: var(--font-body); font-size: 15px; font-weight: 600; border-radius: 8px; transition: background .25s, color .25s, transform .3s var(--ease-out), border-color .25s; }
+.button { display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding: 12px 20px; border: 1px solid transparent; font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 8px; transition: background .25s, color .25s, transform .3s var(--ease-out), border-color .25s; }
 .button svg { transition: transform .3s var(--ease-out); }
 .button:hover svg { transform: translate(2px,-2px); }
 .darkButton, .primaryButton { background: var(--pacifico); color: #fff; }
@@ -96,7 +97,7 @@ main { min-height: 50vh; }
 .isScrolled .brand .logo { transform: scale(.86); }
 .desktopNav { display: flex; align-items: center; }
 .desktopNav .jelly-radio { padding-block: 0; }
-.desktopNav .jelly-radio__skin { font-weight: 500; font-size: 15px; font-family: var(--font-body); }
+.desktopNav .jelly-radio__skin { font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-family: var(--font-display); }
 .themeToggle { position: relative; overflow: hidden; }
 .themeToggleIcon { display: inline-flex; transition: transform .45s var(--ease-out); }
 .themeToggle:hover .themeToggleIcon { transform: rotate(30deg); }
@@ -116,7 +117,7 @@ main { min-height: 50vh; }
 .media img { will-change: transform; }
 .mediaParallax { position: absolute; inset: -14% 0; }
 .mediaFallback { display: flex; align-items: center; justify-content: center; flex-direction: column; height: 100%; min-height: 80px; color: #8C9099; background: linear-gradient(130deg,#ecebe6,#F5F4F0); }
-.mediaFallback .logo-isotipo { color: var(--hormigon); }
+.mediaFallback .logo-silueta { color: var(--hormigon); }
 .mediaFallback i { font-size: 18px; color: var(--ambar); font-style: normal; }
 .mediaFallback small { font-size: 10px; margin-top: 12px; }
 
@@ -158,12 +159,13 @@ main { min-height: 50vh; }
 .heroCopy { position: relative; z-index: 2; padding-bottom: clamp(56px, 8vw, 110px); max-width: 640px; }
 .heroCopy .kicker { margin-bottom: 26px; }
 .heroTitle { font-size: var(--text-display); line-height: 1.07; }
-.heroTitle .fold-text { font-family: var(--font-display); font-weight: 800; letter-spacing: -.03em; line-height: 1.07; color: var(--stage-ink); }
+.heroTitle .fold-text { font-family: var(--font-display); font-weight: 700; letter-spacing: -.025em; line-height: 1.07; color: var(--stage-ink); }
 .heroLead { margin-top: 22px; font-size: 18px; line-height: 1.55; color: var(--hero-meta); max-width: 520px; }
 .heroActions { margin-top: 34px; display: flex; gap: 12px; flex-wrap: wrap; }
 .heroStage { position: relative; z-index: 1; display: flex; justify-content: flex-end; align-items: flex-end; min-width: 0; padding-bottom: var(--raya-h); }
 .heroDuplaStage { perspective: 900px; display: flex; }
-.heroDupla { display: block; height: min(60vh, 560px); width: auto; color: var(--stage-ink); will-change: transform; }
+.heroDupla { display: block; will-change: transform; }
+.heroDupla .logoMark { height: min(60vh, 560px); }
 .heroRaya { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: var(--raya-h); }
 
 /* Marquee */
@@ -327,7 +329,7 @@ main { min-height: 50vh; }
 .quickAdd.isAdded { background: #dbe7d0; border-color: #dbe7d0; color: var(--ink); }
 .catalogNotice { border-top: 1px solid var(--line); padding-top: 25px; margin-top: 64px; display: flex; align-items: center; gap: 12px; font-size: 14px; color: #6b7561; line-height: 1.6; }
 .emptyResults { padding: 80px 20px; text-align: center; color: #8C9099; border: 1px dashed #cdd6c4; border-radius: var(--radius); }
-.emptyResults .logo-isotipo { --x: 26px; color: var(--ink); margin: 0 auto 8px; }
+.emptyResults .logo-silueta { --x: 26px; color: var(--ink); margin: 0 auto 8px; }
 .emptyResults h3 { font-size: var(--text-title-sm); color: var(--ink); margin: 24px 0 12px; }
 .emptyResults p { font-size: 15px; margin-bottom: 25px; }
 .catalogBand, .viBand { position: relative; height: min(72svh,720px); min-height: 460px; overflow: hidden; color: #fff; isolation: isolate; display: flex; align-items: flex-end; padding: 0 var(--pad) 60px; }
@@ -406,7 +408,7 @@ dialog::backdrop { background: #0d120fb3; backdrop-filter: blur(8px); animation:
 .menuInner { padding: 25px; }
 .menuTop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 45px; }
 .menuInner nav { display: flex; flex-direction: column; }
-.menuInner nav a { display: flex; position: relative; align-items: center; gap: 20px; padding: 18px 0; font-family: var(--font-display); font-size: 32px; font-weight: 800; letter-spacing: -.025em; border-bottom: 1px solid var(--line); }
+.menuInner nav a { display: flex; position: relative; align-items: center; gap: 20px; padding: 18px 0; font-family: var(--font-display); font-size: 32px; font-weight: 700; letter-spacing: -.02em; border-bottom: 1px solid var(--line); }
 .menuInner nav a[aria-current] { color: var(--ambar); }
 .menuInner nav small { font: 500 12px var(--font-mono); color: #8b957e; }
 .menuInner nav svg { margin-left: auto; }
@@ -459,7 +461,7 @@ dialog::backdrop { background: #0d120fb3; backdrop-filter: blur(8px); animation:
 :root[data-theme="dark"] {
   /* Modo oscuro (por defecto): Noche, blanco, punto Ámbar */
   --ink: #fff; --ink-2: #e9eaee; --paper: #0A0A0C; --paper-2: #16171B; --muted: #8C9099; --line: #26282e;
-  --ink-contrast: #0A0A0C; --nav-text: #c9ccd2; --surface: #16171B; --stage: #0A0A0C; --stage-ink: #fff; --hero-meta: #8C9099; --dot: var(--ambar);
+  --ink-contrast: #0A0A0C; --nav-text: #c9ccd2; --surface: #16171B; --stage: #0A0A0C; --stage-ink: #fff; --hero-meta: #8C9099; --dot: var(--ambar); --logo-ink: var(--coral);
   color-scheme: dark;
 }
 :root[data-theme="dark"] .announcement { background: #000; color: #8C9099; }
@@ -503,14 +505,12 @@ dialog::backdrop { background: #0d120fb3; backdrop-filter: blur(8px); animation:
 @keyframes bars { 50% { transform: scaleY(.4); opacity: .5; } }
 @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 
-/* Logo oficial GENTE.ARTS como imagen (components/brand/Logo.jsx). --x = unidad; cada versión escala con --logo-k. */
-.logo { display: inline-flex; --x: var(--x-base, 28px); line-height: 0; vertical-align: middle; }
-.logoImg { display: block; height: calc(var(--x) * var(--logo-k, 2)); width: auto; user-select: none; }
-.logoImgDark { display: none; }
-:root[data-theme="dark"] .logoImgLight, .logo-on-dark .logoImgLight { display: none; }
-:root[data-theme="dark"] .logoImgDark, .logo-on-dark .logoImgDark { display: block; }
-.logo-on-light .logoImgLight { display: block; }
-.logo-on-light .logoImgDark { display: none; }
+/* Logo GENTE.ARTS como máscara SVG (components/brand/Logo.jsx): --x = unidad, altura x·k, tinta = currentColor. Noche en claro, Coral en oscuro, blanco sobre foto. */
+.logo { display: inline-flex; --x: var(--x-base, 28px); line-height: 0; vertical-align: middle; color: var(--logo-ink); }
+.logoMark { display: block; height: calc(var(--x) * var(--logo-k, 2)); aspect-ratio: var(--logo-ratio, 1.9); background: currentColor; -webkit-mask: var(--logo-mask) center / contain no-repeat; mask: var(--logo-mask) center / contain no-repeat; }
+.logo-on-light { color: var(--noche); }
+.logo-on-dark { color: var(--coral); }
+.logo-on-photo { color: #fff; }
 .cardWordmark { line-height: 0; }
 .raya { display: flex; width: 100%; height: 4px; }
 .raya i { display: block; flex: 1; }
@@ -521,7 +521,7 @@ dialog::backdrop { background: #0d120fb3; backdrop-filter: blur(8px); animation:
 .band { display: inline-block; width: 16px; height: 3px; background: var(--band); vertical-align: middle; flex-shrink: 0; }
 .kicker .band { margin-right: 2px; }
 .filters .band { margin-right: 8px; }
-.storeButton { min-height: 38px; padding: 8px 16px; font-size: 14px; gap: 0; }
+.storeButton { min-height: 38px; padding: 8px 16px; font-size: 12px; gap: 0; }
 .loadingBar { width: min(420px, 100%); height: 6px; background: var(--paper-2); overflow: hidden; margin: 6px 0; }
 .loadingBar .raya { height: 100%; transform-origin: left; animation: fillBar 1.6s cubic-bezier(.4,0,.2,1) infinite; }
 @keyframes fillBar { 0% { transform: scaleX(0); opacity: 1; } 75% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
@@ -540,9 +540,9 @@ dialog::backdrop { background: #0d120fb3; backdrop-filter: blur(8px); animation:
 .catalogHero .catalogHeroCopy { bottom: calc(44px + var(--raya-h)); }
 .catalogHeroFlat .catalogHeroCopy { right: 50%; justify-content: flex-start; gap: 28px; }
 .kicker:has(.band)::before, .eyebrow:has(.band)::before { content: none; }
-.footerBrand .logo { color: #fff; }
+.footerBrand .logo { color: var(--coral); }
 .footerBottom code { color: inherit; }
-.errorArt .logo-isotipo { color: var(--ink); }
+.errorArt .logo-silueta { color: var(--ink); }
 
 @media (min-width: 1700px) {
   :root { --pad: max(88px,calc((100vw - 1600px)/2)); }
@@ -616,11 +616,10 @@ dialog::backdrop { background: #0d120fb3; backdrop-filter: blur(8px); animation:
   .brandHero { grid-template-columns: 1fr; min-height: auto; padding-top: 36px; gap: 0; }
   .heroCopy { padding-bottom: 36px; }
   .heroStage { justify-content: flex-end; }
-  .heroDupla { height: min(42vh, 320px); }
+  .heroDupla .logoMark { height: min(42vh, 320px); }
   .storeButton { display: none; }
-  .siteHeader .logo-horizontal { --x: 18px; }
-  .footerBrand .logo-principal { --x: 18px; }
-  .footerBrand .logo-principal { --x: 20px; }
+  .siteHeader .logo-marca { --x: 19px; }
+  .footerBrand .logo-marca { --x: 20px; }
   .catalogHeroDupla { height: 46%; }
   .gameIsotipo { --x: 30px; left: 20px; bottom: 20px; }
   .gameTitle { right: 22px; left: 35%; }
