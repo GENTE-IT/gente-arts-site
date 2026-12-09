@@ -27,7 +27,7 @@
 .dropFan { display: flex; flex-direction: column; align-items: center; padding: 120px var(--pad) 140px; text-align: center; }
 .fan { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 0; margin: 70px 0 60px; perspective: 1200px; }
 .fanCard { position: relative; width: clamp(120px, 15vw, 220px); aspect-ratio: .72; margin: 0 -8px; will-change: transform; }
-.fanInner { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; background: var(--tone); box-shadow: 0 28px 60px -28px #00000066; transition: transform .4s var(--ease-out); }
+.fanInner { position: absolute; cursor: pointer; inset: 0; border-radius: 18px; overflow: hidden; background: var(--tone); box-shadow: 0 28px 60px -28px #00000066; transition: transform .4s var(--ease-out); }
 .fanCard:hover .fanInner { transform: translateY(-12px); }
 .fanInner .media { position: absolute; inset: 0; }
 .fanCard img { transform: scale(1.3); }
@@ -44,7 +44,7 @@
 /* Ficha fijada */
 .showcase { position: relative; }
 .showcaseStage { position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 0 clamp(28px, 5vw, 80px); align-items: center; padding: 100px var(--pad) 28px; }
-.showcaseVisual { position: relative; align-self: stretch; min-height: 0; max-height: calc(100svh - 190px); border-radius: 24px; overflow: hidden; background: var(--tone); box-shadow: 0 40px 80px -40px #0000004d; }
+.showcaseVisual { position: relative; cursor: pointer; align-self: stretch; min-height: 0; max-height: calc(100svh - 190px); border-radius: 24px; overflow: hidden; background: var(--tone); box-shadow: 0 40px 80px -40px #0000004d; }
 .showcaseSlide { position: absolute; inset: 0; background: var(--tone); will-change: transform, opacity; }
 .showcaseSlide .media { position: absolute; inset: 0; }
 .showcaseCount { position: absolute; left: 22px; bottom: 16px; z-index: 2; font-family: var(--font-display); font-weight: 700; font-size: 44px; letter-spacing: -.04em; color: #fff; text-shadow: 0 2px 20px #0006; }
@@ -100,7 +100,8 @@
 .lookPop { position: absolute; left: 20px; top: -10px; min-width: 200px; padding: 12px 14px; border-radius: 12px; background: #fff; color: var(--noche); display: flex; flex-direction: column; gap: 4px; font-size: 13px; box-shadow: 0 16px 40px #0003; }
 .lookPop strong { font-size: 15px; }
 .lookPop span { color: var(--muted); }
-.lookPop a { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-weight: 600; color: var(--pacifico); }
+.lookPop button { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; }
+.lookPop a, .lookPop button { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-weight: 600; color: var(--pacifico); }
 .lookCaption { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; font-size: 15px; }
 .lookClock { font-family: var(--font-mono); color: var(--coral); }
 .lookCaption strong { font-weight: 600; font-size: 20px; }
@@ -113,7 +114,7 @@
 .railHead .dropTitle { align-items: flex-start; text-align: left; margin-top: 12px; }
 .railHead > p:last-child { margin-top: 18px; font-size: 16px; color: var(--muted); max-width: 440px; }
 .railTrack { display: flex; align-items: flex-end; gap: 40px; padding: 60px var(--pad) 20px; width: max-content; }
-.railCard { position: relative; display: block; width: clamp(220px, 22vw, 320px); flex-shrink: 0; transform: rotate(var(--tilt)); transition: transform .4s var(--ease-out); }
+.railCard { position: relative; display: block; border: 0; background: none; padding: 0; font: inherit; text-align: left; color: inherit; cursor: pointer; width: clamp(220px, 22vw, 320px); flex-shrink: 0; transform: rotate(var(--tilt)); transition: transform .4s var(--ease-out); }
 .railCard:hover { transform: rotate(0deg) translateY(-8px); }
 .railNum { display: block; margin-bottom: -.25em; font-family: var(--font-display); font-weight: 700; font-size: clamp(80px, 9vw, 140px); line-height: 1; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.5px var(--ink); text-align: center; }
 .railVisual { position: relative; display: block; aspect-ratio: .78; border-radius: 20px; overflow: hidden; background: var(--tone); box-shadow: 0 30px 60px -30px #00000059; }
@@ -127,9 +128,10 @@
 /* Rejilla */
 .dropGrid { padding: 120px var(--pad) 100px; }
 .gridHead { display: flex; flex-direction: column; align-items: center; gap: 28px; margin-bottom: 50px; }
-.gridItems { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+.gridItems { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
 .gridCard { position: relative; }
-.gridVisual { position: relative; display: block; aspect-ratio: .8; border-radius: 18px; overflow: hidden; background: var(--tone); transition: transform .4s var(--ease-out); }
+.gridCard[hidden] { display: none; }
+.gridVisual { position: relative; display: block; width: 100%; border: 0; padding: 0; cursor: pointer; aspect-ratio: .8; border-radius: 18px; overflow: hidden; background: var(--tone); transition: transform .4s var(--ease-out); }
 .gridVisual .media { position: absolute; inset: 0; }
 .gridCard:hover .gridVisual { transform: translateY(-6px); }
 .gridAdd { position: absolute; left: 14px; top: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border: 0; border-radius: 999px; background: #fff; color: var(--noche); font-family: var(--font-display); font-weight: 600; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; box-shadow: 0 8px 20px #0002; opacity: 0; transform: translateY(-6px); transition: opacity .25s, transform .25s; }
@@ -218,3 +220,42 @@
   .countdown { flex-wrap: wrap; justify-content: center; }
   .countTile { width: 80px; height: 80px; }
 }
+
+/* Vista de producto: capa a pantalla completa, sin salir de la tienda */
+.pvDialog { width: 100%; max-width: none; height: 100svh; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ink); overflow: hidden; }
+.pvDialog::backdrop { background: transparent; backdrop-filter: none; animation: none; }
+.pv { position: fixed; inset: 0; --tone: var(--pacifico); font-family: var(--font-body); }
+.pvVeil { position: absolute; inset: 0; background: radial-gradient(70% 80% at 30% 50%, color-mix(in srgb, var(--tone) 34%, #fff), color-mix(in srgb, var(--tone) 12%, var(--paper)) 75%); transition: background .9s; }
+.pvClose { position: absolute; z-index: 3; top: 22px; right: clamp(16px, 3vw, 40px); width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--noche); color: #fff; cursor: pointer; transition: transform .3s var(--ease-out); }
+.pvClose:hover { transform: rotate(90deg); }
+.pvNav { position: absolute; z-index: 3; left: clamp(16px, 3vw, 40px); top: 50%; transform: translateY(-50%); display: grid; gap: 10px; }
+.pvNav .iconButton { width: 50px; height: 50px; background: #ffffffbf; border-color: #12121233; }
+.pvBody { position: absolute; inset: 0; display: grid; grid-template-columns: auto minmax(0, 440px); justify-content: center; align-items: center; gap: 6vw; padding: 90px 40px 120px; pointer-events: none; }
+.pvBody > * { pointer-events: auto; }
+.pvFrame { position: relative; height: min(70vh, 760px); aspect-ratio: .8; border-radius: 26px; overflow: hidden; background: var(--tone); box-shadow: 0 50px 80px -40px #28140a80; will-change: transform; }
+.pvSlide { position: absolute; inset: 0; background: var(--tone); }
+.pvSlide .media { position: absolute; inset: 0; }
+.pvDetails { min-width: 0; }
+.pvDetails .showcaseName { font-size: clamp(32px, 4vw, 56px); }
+.pvThumbs { position: absolute; z-index: 3; bottom: 26px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; padding: 8px; border-radius: 16px; background: #ffffffb3; backdrop-filter: blur(12px); }
+@media (max-width: 900px) {
+  .pvBody { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 76px 20px 110px; overflow-y: auto; align-content: start; }
+  .pvFrame { height: min(48vh, 100vw); width: 100%; aspect-ratio: auto; }
+  .pvNav { top: auto; bottom: 26px; left: 16px; grid-auto-flow: column; }
+  .pvThumbs { left: auto; right: 16px; transform: none; max-width: calc(100% - 150px); overflow-x: auto; }
+}
+
+/* Cursor: punto que sigue al ratón; círculo con «Ver» sobre los productos */
+.storeCursor { position: fixed; left: 0; top: 0; z-index: 500; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--noche); display: grid; place-items: center; pointer-events: none; opacity: 0; transition: width .35s var(--ease-out), height .35s var(--ease-out), margin .35s var(--ease-out), opacity .3s; }
+.storeCursor.isOn { opacity: 1; }
+.storeCursor span { color: #fff; font-size: 13px; font-weight: 600; opacity: 0; transition: opacity .2s; }
+.storeCursor.isBig { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: #121212d9; backdrop-filter: blur(4px); }
+.storeCursor.isBig span { opacity: 1; }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .storeCursor { display: none; } }
+
+/* Cortina de entrada */
+.storeLoader { position: fixed; inset: 0; z-index: 400; display: flex; justify-content: space-between; align-items: flex-end; padding: 30px var(--pad); background: var(--noche); color: #fff; clip-path: inset(0); }
+.loaderBrand { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+.loaderBrand i { font-style: normal; color: var(--coral); }
+.loaderCount { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(90px, 16vw, 240px); line-height: .8; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .storeLoader { display: none; } }

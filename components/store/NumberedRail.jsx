@@ -4,14 +4,15 @@ import { useRef } from "react";
 import { gsap, useGSAP, MOTION_OK } from "../motion/gsap";
 import Media from "../Media";
 import Icon from "../Icon";
-import StudioLink from "../StudioLink";
 import Title from "./Title";
 import { money } from "../ShopProvider";
 import { GAME } from "../../data/drop";
+import { useStore } from "./StoreProvider";
 
 // Carrusel horizontal fijado: recursos numerados 01–07; los números van más lentos que las tarjetas y el conjunto se inclina con la velocidad.
 export default function NumberedRail({ products }) {
   const root = useRef(null);
+  const { openProduct } = useStore();
   useGSAP(() => {
     gsap.matchMedia().add(`${MOTION_OK} and (min-width: 900px)`, () => {
       const track = root.current.querySelector(".railTrack");
@@ -30,11 +31,11 @@ export default function NumberedRail({ products }) {
     <div className="railStage">
       <header className="railHead"><p className="dropKicker">Drop 01 · {GAME.label} · Reserva abierta</p><Title small="Siete recursos.">Listos para Leonida</Title><p>Cada uno preparado para el lanzamiento y con soporte del estudio. Desliza y toca uno para verlo de cerca.</p></header>
       <div className="railTrack">
-        {products.map((product, index) => <StudioLink key={product.id} href={`/gta-v?p=${product.id}`} className="railCard" style={{ "--tone": product.tone, "--tilt": `${(index % 2 ? 1 : -1) * 3}deg` }}>
+        {products.map((product, index) => <button key={product.id} type="button" onClick={() => openProduct(product.id)} data-cursor="Ver" className="railCard" style={{ "--tone": product.tone, "--tilt": `${(index % 2 ? 1 : -1) * 3}deg` }}>
           <span className="railNum" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
           <span className="railVisual"><Media src={product.image} alt="" sizes="360px" position={product.position}/></span>
           <span className="railInfo"><strong>{product.name}</strong><em>{money(product.price)}</em><small>{GAME.label} · ★ {product.rating}</small></span>
-        </StudioLink>)}
+        </button>)}
         <a className="railMore" href="#tienda">Ver toda la tienda <Icon name="arrow"/></a>
       </div>
     </div>

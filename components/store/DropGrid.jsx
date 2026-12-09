@@ -1,37 +1,56 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { gsap, useGSAP, MOTION_OK } from "../motion/gsap";
+import { gsap, Flip, useGSAP, MOTION_OK } from "../motion/gsap";
 import Media from "../Media";
-import StudioLink from "../StudioLink";
 import Title from "./Title";
 import { money, useShop } from "../ShopProvider";
 import { categories, categoryOf } from "../../data/products";
 import { GAME } from "../../data/drop";
+import { useStore } from "./StoreProvider";
 
 const filters = [["all", "Todo"], ...Object.entries(categories).map(([value, category]) => [value, category.plural])];
 
-// Tienda en rejilla con filtros por categoría; las tarjetas entran escalonadas al aparecer y al cambiar de filtro.
+// Tienda en rejilla con filtros por categoría. Las tarjetas entran escalonadas y, al filtrar, se recolocan con Flip en lugar de reaparecer.
 export default function DropGrid({ products }) {
   const root = useRef(null);
+  const flip = useRef(null);
   const [filter, setFilter] = useState("all");
   const { add, cart } = useShop();
-  const visible = products.filter(product => filter === "all" || product.category === filter);
+  const { openProduct } = useStore();
+  const shown = product => filter === "all" || product.category === filter;
+  const visible = products.filter(shown);
 
   useGSAP(() => {
     gsap.matchMedia().add(MOTION_OK, () => {
-      gsap.from(".gridCard", { y: 40, autoAlpha: 0, duration: 0.8, ease: "power3.out", stagger: 0.07, overwrite: "auto", scrollTrigger: { trigger: ".gridItems", start: "top 85%", once: true } });
+      gsap.from(".gridCard:not([hidden])", { y: 40, autoAlpha: 0, duration: 0.8, ease: "power3.out", stagger: 0.07, scrollTrigger: { trigger: ".gridItems", start: "top 85%", once: true } });
+    });
+  }, { scope: root });
+
+  useGSAP(() => {
+    if (!flip.current) return;
+    const state = flip.current;
+    flip.current = null;
+    gsap.matchMedia().add(MOTION_OK, () => {
+      Flip.from(state, {
+        targets: ".gridCard", duration: 0.7, ease: "power3.inOut", absolute: true, stagger: 0.015,
+        onEnter: elements => gsap.fromTo(elements, { autoAlpha: 0, y: 30, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out", stagger: 0.04 }),
+        onLeave: elements => gsap.to(elements, { autoAlpha: 0, scale: 0.9, duration: 0.35, ease: "power2.in" }),
+      });
     });
   }, { scope: root, dependencies: [filter] });
+
+  // Antes de medir, se cierra cualquier animación en curso sobre las tarjetas para que Flip parta de su sitio real.
+  const pick = value => { if (value === filter) return; gsap.killTweensOf(".gridCard"); gsap.set(".gridCard", { clearProps: "all" }); flip.current = Flip.getState(".gridCard"); setFilter(value); };
 
   return <section className="dropGrid" id="tienda" ref={root}>
     <header className="gridHead">
       <Title small="Todo lo que hay" data-reveal>En el drop</Title>
-      <div className="chips" role="tablist" aria-label="Categorías" data-reveal>{filters.map(([value, label]) => <button key={value} role="tab" aria-selected={filter === value} className={`chip ${filter === value ? "isOn" : ""}`} onClick={() => setFilter(value)}>{label}</button>)}</div>
+      <div className="chips" role="tablist" aria-label="Categorías" data-reveal>{filters.map(([value, label]) => <button key={value} role="tab" aria-selected={filter === value} className={`chip ${filter === value ? "isOn" : ""}`} onClick={() => pick(value)}>{label}</button>)}</div>
     </header>
-    <div className="gridItems" key={filter}>
-      {visible.map(product => <article key={product.id} className="gridCard" style={{ "--tone": product.tone }}>
-        <StudioLink href={`/gta-v?p=${product.id}`} className="gridVisual" aria-label={product.name}><Media src={product.image} alt="" sizes="(max-width: 700px) 50vw, 25vw" position={product.position}/></StudioLink>
+    <div className="gridItems">
+      {products.map(product => <article key={product.id} className="gridCard" data-flip-id={product.id} hidden={!shown(product)} style={{ "--tone": product.tone }}>
+        <button type="button" className="gridVisual" data-cursor="Ver" onClick={() => openProduct(product.id)} aria-label={`Ver ${product.name}`}><Media src={product.image} alt="" sizes="(max-width: 700px) 50vw, 25vw" position={product.position}/></button>
         <button className="gridAdd" onClick={() => add(product)} aria-label={`Reservar ${product.name}`}>{cart.includes(product.id) ? "Reservado" : "Reservar"}<i aria-hidden="true">+</i></button>
         <div className="gridInfo"><strong>{product.name}</strong><em>{money(product.price)}</em><small>{categoryOf(product).label} · {GAME.label} · v{product.version}</small></div>
       </article>)}

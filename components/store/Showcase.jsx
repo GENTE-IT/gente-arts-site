@@ -7,6 +7,7 @@ import Icon from "../Icon";
 import { money, useShop } from "../ShopProvider";
 import { categoryOf } from "../../data/products";
 import { GAME } from "../../data/drop";
+import { useStore } from "./StoreProvider";
 
 /*
  * Ficha fijada: el scroll recorre los recursos uno a uno; miniaturas y flechas también.
@@ -17,6 +18,7 @@ export default function Showcase({ products }) {
   const previous = useRef(1);
   const [index, setIndex] = useState(1);
   const { add } = useShop();
+  const { openProduct } = useStore();
   const n = products.length;
   const product = products[index];
   const category = categoryOf(product);
@@ -48,7 +50,7 @@ export default function Showcase({ products }) {
 
   return <section className="showcase" id="ficha" ref={root}>
     <div className="showcaseStage">
-      <div className="showcaseVisual" style={{ "--tone": product.tone }}>
+      <div className="showcaseVisual" style={{ "--tone": product.tone }} data-cursor="Ver" onClick={() => openProduct(product.id)}>
         {products.map(item => <div key={item.id} className="showcaseSlide" style={{ "--tone": item.tone }}><Media src={item.image} alt={item.name} sizes="(max-width: 900px) 100vw, 50vw" position={item.position}/></div>)}
         <span className="showcaseCount" aria-hidden="true">{String(index + 1).padStart(2, "0")}<small>/{String(n).padStart(2, "0")}</small></span>
       </div>
