@@ -1,5 +1,5 @@
 import "./tienda.css";
-import ForceLight from "../../components/store/ForceLight";
+import StoreProvider from "../../components/store/StoreProvider";
 import LetterHero from "../../components/store/LetterHero";
 import CardFan from "../../components/store/CardFan";
 import Showcase from "../../components/store/Showcase";
@@ -24,7 +24,7 @@ export const metadata = { title: "El drop de GTA VI — Tienda", description: "S
  */
 export default function Tienda() {
   return <main id="contenido" className="drop">
-    <ForceLight/>
+    <StoreProvider products={drop}>
     <LetterHero count={drop.length}/>
     <CardFan products={drop.slice(0, 6)}/>
     <Showcase products={drop}/>
@@ -37,5 +37,6 @@ export default function Tienda() {
     <Countdown email={email}/>
     <GiantMark/>
     <ScrollMotion/>
+    </StoreProvider>
   </main>;
 }
