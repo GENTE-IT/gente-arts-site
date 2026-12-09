@@ -17,11 +17,18 @@ export default function ProductView({ products, id, onClose }) {
   const root = useRef(null);
   const previous = useRef(null);
   const [index, setIndex] = useState(Math.max(0, products.findIndex(product => product.id === id)));
-  const { add } = useShop();
+  const { add, cart, openCart } = useShop();
+  const [note, setNote] = useState(null);
   const n = products.length;
   const product = products[index];
   const category = categoryOf(product);
+  const reserved = cart.includes(product.id);
   const go = next => setIndex((next + n) % n);
+
+  // El aviso global del sitio queda detrás del diálogo (capa superior), así que la ficha muestra el suyo.
+  const reserve = () => { add(product); setNote({ id: product.id, name: product.name, again: reserved }); };
+  useEffect(() => { if (!note) return; const timer = setTimeout(() => setNote(null), 3200); return () => clearTimeout(timer); }, [note]);
+  const toCart = () => { onClose(); openCart(); };
 
   useEffect(() => {
     const onKey = event => { if (event.key === "ArrowRight") go(index + 1); if (event.key === "ArrowLeft") go(index - 1); };
@@ -69,9 +76,10 @@ export default function ProductView({ products, id, onClose }) {
           <p className="dropLabel">Incluye</p>
           <ul className="chips chipsStatic" aria-label="Qué incluye">{product.features.filter(item => !/ESX|QBCore|FiveM/i.test(item)).slice(0, 3).map(item => <li key={item} className="chip">{item}</li>)}</ul>
           <p className="dropLabel">Versión · <span>{product.version}</span> · Entrega · <span>al lanzamiento de {GAME.label}</span></p>
-          <button className="button darkButton showcaseAdd" onClick={() => add(product)}>Reservar · {money(product.price)} <Icon name="bag" size={18}/></button>
+          <button className={`button darkButton showcaseAdd pvAdd ${reserved ? "isReserved" : ""}`} onClick={reserve} aria-live="polite">{reserved ? <>Reservado <Icon name="check" size={18}/></> : <>Reservar · {money(product.price)} <Icon name="bag" size={18}/></>}</button>
         </div>
       </div>
+      {note && <div key={note.id + (note.again ? "b" : "a")} className="pvNote" role="status"><Icon name="check" size={16}/><span>{note.again ? `${note.name} ya estaba en tu cesta.` : `${note.name} reservado.`}</span><button type="button" onClick={toCart}>Ver cesta</button></div>}
       <div className="pvThumbs" role="tablist" aria-label="Todos los recursos">{products.map((item, i) => <button key={item.id} role="tab" aria-selected={i === index} className={`showcaseTab ${i === index ? "isOn" : ""}`} style={{ "--tone": item.tone }} onClick={() => setIndex(i)} aria-label={item.name}><Media src={item.image} alt="" sizes="72px" position={item.position}/></button>)}</div>
     </div>
   </Dialog>;
