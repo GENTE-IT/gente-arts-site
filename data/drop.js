@@ -1,46 +1,58 @@
-// Datos de la tienda de una página (/tienda). Las valoraciones, servidores y
-// reseñas son datos de muestra, como los precios y los likes del catálogo.
+// Datos de la tienda de una página (/tienda): el drop 01 orientado a GTA VI.
+// Los recursos del catálogo se presentan como la tanda preparada para Leonida,
+// con las imágenes oficiales de GTA VI que ya usa el sitio. Valoraciones,
+// reseñas y escenas son datos de muestra, como los precios y los likes.
 import { products, categoryOf } from "./products";
 
-export function frameworksOf(product) {
-  const list = product.compat.filter(item => item !== "FiveM");
-  return list.length ? list : ["Standalone"];
-}
+export const GAME = { id: "gta-vi", label: "GTA VI", place: "Leonida", city: "Vice City" };
 
-const extras = {
-  "skyline-villa": { rating: 4.9, reviews: 64 },
-  "velocity-mechanic": { rating: 4.8, reviews: 187 },
-  "orbit-inventory": { rating: 4.6, reviews: 41 },
-  "pulse-dispatch": { rating: 4.7, reviews: 96 },
-  "vespucci-social": { rating: 4.7, reviews: 28 },
-  "core-garage": { rating: 4.5, reviews: 58 },
-  "urban-wear": { rating: 4.8, reviews: 112 },
+// Imágenes oficiales de GTA VI disponibles en public/assets.
+export const VI = {
+  hero: "/assets/gta-vi-hero.jpg",
+  palms: "/assets/gta-vi-palms.jpg",
+  leonida: "/assets/gta-vi-leonida.jpg",
+  portrait: "/assets/gta-vi-portrait.jpg",
+  sunset: "/assets/vice-city-sunset.jpg",
 };
 
-export const drop = products.map(product => ({ ...product, ...extras[product.id], frameworks: frameworksOf(product), tone: categoryOf(product).hex }));
+const extras = {
+  "skyline-villa": { rating: 4.9, reviews: 64, image: VI.sunset, position: "50% 45%" },
+  "velocity-mechanic": { rating: 4.8, reviews: 187, image: VI.hero, position: "60% 35%" },
+  "orbit-inventory": { rating: 4.6, reviews: 41, image: VI.portrait, position: "50% 30%" },
+  "pulse-dispatch": { rating: 4.7, reviews: 96, image: VI.leonida, position: "50% 55%" },
+  "vespucci-social": { rating: 4.7, reviews: 28, image: VI.palms, position: "50% 50%" },
+  "core-garage": { rating: 4.5, reviews: 58, image: VI.hero, position: "30% 40%" },
+  "urban-wear": { rating: 4.8, reviews: 112, image: VI.portrait, position: "50% 20%" },
+};
+
+export const drop = products.map(product => ({ ...product, ...extras[product.id], game: GAME.id, gameLabel: GAME.label, compat: [GAME.label], tone: categoryOf(product).hex }));
 export const dropRating = (drop.reduce((sum, product) => sum + product.rating * product.reviews, 0) / drop.reduce((sum, product) => sum + product.reviews, 0)).toFixed(1);
 export const dropReviews = drop.reduce((sum, product) => sum + product.reviews, 0);
+export const byId = id => drop.find(product => product.id === id);
 
-// Lookbook: un día en un servidor, una escena por recurso. x/y sitúan el punto de compra sobre la imagen.
+// «Pruébalo»: un drop, tres categorías. El scroll pasa de una a otra.
+export const switchSteps = ["skyline-villa", "velocity-mechanic", "urban-wear"].map(byId);
+
+// Lookbook: un día en Leonida, una escena por imagen. x/y sitúan el punto de reserva.
 export const scenes = [
-  { time: "09:00", title: "Abre el taller", id: "velocity-mechanic", x: "62%", y: "48%" },
-  { time: "11:30", title: "Inventario al día", id: "orbit-inventory", x: "40%", y: "55%" },
-  { time: "14:00", title: "Aviso en el canal", id: "pulse-dispatch", x: "55%", y: "42%" },
-  { time: "16:30", title: "Tarde en Vespucci", id: "vespucci-social", x: "48%", y: "60%" },
-  { time: "18:00", title: "Cambio de ropa", id: "urban-wear", x: "50%", y: "45%" },
-  { time: "20:15", title: "Última luz en la villa", id: "skyline-villa", x: "36%", y: "52%" },
-].map(scene => ({ ...scene, product: drop.find(product => product.id === scene.id) }));
+  { time: "09:00", title: "Amanece entre palmeras", id: "vespucci-social", image: VI.palms, x: "58%", y: "46%" },
+  { time: "11:30", title: "Puerto de Vice City", id: "orbit-inventory", image: VI.portrait, x: "48%", y: "40%" },
+  { time: "14:00", title: "Gasolinera en Leonida", id: "pulse-dispatch", image: VI.leonida, x: "44%", y: "58%" },
+  { time: "16:30", title: "Jason y Lucía", id: "velocity-mechanic", image: VI.hero, x: "62%", y: "44%" },
+  { time: "20:15", title: "Última luz sobre Vice City", id: "skyline-villa", image: VI.sunset, x: "36%", y: "52%" },
+].map(scene => ({ ...scene, product: byId(scene.id) }));
 
+// Reseñas de servidores que ya usan los recursos en GTA V (muestra).
 export const reviews = [
   { quote: "El taller se instaló en dos minutos y lleva tres meses sin un solo error en consola. Los jugadores lo usan a diario.", author: "Marcos R.", server: "Valencia RP", id: "velocity-mechanic" },
   { quote: "Por fin un inventario que no come frames. Lo pusimos un viernes y el sábado nadie se acordaba del anterior.", author: "Laura G.", server: "Costa Norte", id: "orbit-inventory" },
   { quote: "La villa es el sitio donde pasan las cosas en nuestro servidor. Las colisiones están perfectas: nadie atraviesa paredes.", author: "Iván T.", server: "Los Santos Life", id: "skyline-villa" },
   { quote: "El dispatch llegó documentado hasta el último evento. Lo adaptamos a nuestra policía en una tarde.", author: "Sara M.", server: "Blaine County", id: "pulse-dispatch" },
-].map(review => ({ ...review, product: drop.find(product => product.id === review.id) }));
+].map(review => ({ ...review, product: byId(review.id) }));
 
-export const marqueeItems = ["Al día con los frameworks", "Documentado", "Soporte directo", "Sin temporadas"];
+export const marqueeItems = ["Preparado para GTA VI", "Leonida · Vice City", "Reserva abierta", "Sin temporadas"];
 
-// Próximo drop: el viernes que viene a las 18:00, hora local.
+// Siguiente tanda: el viernes que viene a las 18:00, hora local.
 export function nextDrop(from = new Date()) {
   const date = new Date(from);
   date.setHours(18, 0, 0, 0);
