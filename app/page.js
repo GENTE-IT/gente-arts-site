@@ -1,43 +1,42 @@
-import BrandHero from "../components/BrandHero";
-import Marquee from "../components/Marquee";
-import UniversePortal from "../components/UniversePortal";
-import HowItWorks from "../components/HowItWorks";
-import FeaturedRail from "../components/FeaturedRail";
-import Manifesto from "../components/Manifesto";
-import Media from "../components/Media";
-import StudioLink from "../components/StudioLink";
-import Icon from "../components/Icon";
+import "./drop.css";
+import StoreProvider from "../components/store/StoreProvider";
+import LetterHero from "../components/store/LetterHero";
+import CardFan from "../components/store/CardFan";
+import Showcase from "../components/store/Showcase";
+import CategorySwitch from "../components/store/CategorySwitch";
+import Lookbook from "../components/store/Lookbook";
+import NumberedRail from "../components/store/NumberedRail";
+import DropGrid from "../components/store/DropGrid";
+import Reviews from "../components/store/Reviews";
+import DropMarquee from "../components/store/DropMarquee";
+import Countdown from "../components/store/Countdown";
+import GiantMark from "../components/store/GiantMark";
 import ScrollMotion from "../components/motion/ScrollMotion";
-import { products, featuredProducts } from "../data/products";
+import { drop, scenes, reviews, marqueeItems, switchSteps, dropRating, dropReviews, VI } from "../data/drop";
 import { email } from "../data/site";
 
-const principles = [
-  ["Funciona a la primera", "Instalación documentada paso a paso. Si algo falla, abres ticket y lo miramos."],
-  ["Al día con los frameworks", "Compatibilidad con ESX y QBCore probada antes de anunciarla. Versiones y dependencias, claras."],
-  ["Acabado que se nota", "Interfaces y mapeados con un nivel visual que se ve dentro del juego, sin costar frames."],
-];
+export const metadata = { description: "Scripts, mapeados y ropa para tu servidor en Leonida, en tandas pequeñas. Reserva abierta.", alternates: { canonical: "/" } };
 
+/*
+ * Portada: la tienda de una sola página, orientada a GTA VI. Misma estructura que
+ * una tienda de drops: portada de letras, abanico, ficha fijada, cambio de categoría,
+ * lookbook, carrusel numerado, rejilla, reseñas, marquesina y cuenta atrás.
+ */
 export default function Home() {
-  return <main id="contenido">
-    <BrandHero/>
-    <Marquee/>
-    <UniversePortal/>
-    <HowItWorks product={products.find(product => product.id === "velocity-mechanic")}/>
-    <FeaturedRail products={featuredProducts}/>
-    <Manifesto/>
-    <section className="studioSection" id="estudio">
-      <div className="studioIntro"><p className="kicker" data-reveal="fade">El estudio</p><h2 data-split>Pocas promesas, cumplidas.</h2><p className="studioLead" data-reveal>Somos un estudio de software y diseño. Hacemos scripts, mapeados y ropa para servidores de rol: primero GTA V (FiveM), después GTA VI.</p><StudioLink className="textLink" href="/ayuda" data-reveal>Preguntas frecuentes <Icon name="arrow" size={18}/></StudioLink></div>
-      <div className="studioPrinciples" data-reveal-group>{principles.map(([title, copy], index) => <div key={title}><span>0{index + 1}</span><div><h3>{title}</h3><p>{copy}</p></div><Icon name="diagonal" size={18}/></div>)}</div>
-    </section>
-    <section className="support grain" data-parallax-box>
-      <div className="supportBackdrop" aria-hidden="true"><Media src="/assets/vice-city-sunset.jpg" alt="" sizes="100vw" parallax={0.1} position="50% 40%"/></div>
-      <div className="supportInner">
-        <p className="kicker kickerLight" data-reveal="fade">A medida</p>
-        <h2 data-split>¿Necesitas algo a medida?</h2>
-        <p className="supportCopy" data-reveal>Cuéntanos qué quieres construir, en qué framework y con qué referencias. Respondemos con alcance, plazo y precio.</p>
-        <div className="supportActions" data-reveal-group><a className="button lightButton" href={`mailto:${email}?subject=Proyecto%20a%20medida`}>Cuéntanos tu idea <Icon name="diagonal"/></a><StudioLink className="button ghostButton" href="/gta-v">Ver la tienda <Icon name="arrow"/></StudioLink></div>
-      </div>
-    </section>
+  return <main id="contenido" className="drop">
+    <StoreProvider products={drop}>
+    <LetterHero count={drop.length}/>
+    <CardFan products={drop.slice(0, 6)}/>
+    <Showcase products={drop}/>
+    <CategorySwitch steps={switchSteps}/>
+    <Lookbook scenes={scenes}/>
+    <NumberedRail products={drop}/>
+    <DropGrid products={drop}/>
+    <Reviews reviews={reviews} rating={dropRating} count={dropReviews}/>
+    <DropMarquee items={marqueeItems} images={Object.values(VI)}/>
+    <Countdown email={email}/>
+    <GiantMark/>
     <ScrollMotion/>
+    </StoreProvider>
   </main>;
 }
