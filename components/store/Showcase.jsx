@@ -39,7 +39,9 @@ export default function Showcase({ products }) {
     previous.current = index;
     if (!next) return;
     gsap.matchMedia().add(MOTION_OK, () => {
-      if (last && last !== next) gsap.to(last, { autoAlpha: 0, scale: 1.04, yPercent: -4 * direction, duration: 0.55, ease: "power2.inOut" });
+      // Se ocultan todas menos la nueva (no solo la anterior): con un scroll rápido el índice salta
+      // varias posiciones y una portada intermedia podía quedarse visible encima.
+      slides.forEach(slide => { if (slide !== next) gsap.to(slide, { autoAlpha: 0, scale: slide === last ? 1.04 : 1, yPercent: slide === last ? -4 * direction : 0, duration: slide === last ? 0.55 : 0.2, ease: "power2.inOut", overwrite: "auto" }); });
       gsap.fromTo(next, { autoAlpha: 0, scale: 1.08, yPercent: 8 * direction }, { autoAlpha: 1, scale: 1, yPercent: 0, duration: 0.8, ease: "power3.out", overwrite: "auto" });
       gsap.fromTo(".showcaseCopy > *", { autoAlpha: 0, y: 14 * direction }, { autoAlpha: 1, y: 0, duration: 0.55, ease: "power3.out", stagger: 0.045, overwrite: "auto" });
     });

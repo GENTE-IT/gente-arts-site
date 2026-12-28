@@ -84,8 +84,7 @@ main { min-height: 50vh; }
 .halftone { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--halftone-color, var(--tone-mid)); -webkit-mask: url("/brand/halftone.svg") right bottom / cover no-repeat; mask: url("/brand/halftone.svg") right bottom / cover no-repeat; }
 .halftoneFlip { transform: scaleX(-1); }
 /* Las tres rayas del ≡ de ARTS, en un solo color: separador, viñeta y carga. */
-.rayas { display: inline-flex; flex-direction: column; gap: calc(var(--rayas-size, 24px) * .14); width: var(--rayas-size, 24px); flex-shrink: 0; color: var(--rayas-color, currentColor); }
-.rayas i { display: block; height: calc(var(--rayas-size, 24px) * .16); border-radius: calc(var(--rayas-size, 24px) * .05); background: currentColor; }
+.rayas { display: inline-block; flex-shrink: 0; vertical-align: middle; }
 .rayasRule { display: flex; flex-direction: column; gap: 6px; width: 100%; }
 .rayasRule i { display: block; height: 4px; border-radius: 2px; background: currentColor; }
 .figures { display: block; }
@@ -123,8 +122,8 @@ main { min-height: 50vh; }
 .outlineButton { border-color: var(--hormigon); background: transparent; color: var(--ink); }
 .outlineButton:hover { background: var(--paper-2); }
 .full { width: 100%; }
-.textLink { display: inline-flex; align-items: center; gap: 16px; padding-bottom: 9px; border-bottom: 1px solid #D3E2E4; font-size: 14px; font-weight: 600; transition: gap .3s var(--ease-out), border-color .25s; }
-.textLink:hover { gap: 22px; border-color: var(--sunset-drive); }
+.textLink { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font: 600 1rem/1 var(--font-display); color: var(--ink); transition: color .25s, gap .3s var(--ease-out); }
+.textLink:hover, .textLink:focus-visible { gap: 18px; color: var(--accent); }
 .iconButton { width: 42px; height: 42px; display: inline-grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); transition: background .2s, transform .2s; }
 .iconButton:hover { background: var(--paper-2); }
 .circleArrow { display: inline-grid; place-items: center; width: 46px; height: 46px; border: 1px solid currentColor; border-radius: 50%; flex-shrink: 0; transition: transform .35s var(--ease-out), background .3s, color .3s; }
@@ -394,8 +393,6 @@ dialog::backdrop { background: #0d120fb3; backdrop-filter: blur(8px); animation:
 :root[data-theme="dark"] .outlineButton:hover { background: #ffffff14; }
 :root[data-theme="dark"] .lightButton { background: #fff; color: #08121A; }
 :root[data-theme="dark"] .lightButton:hover { background: #ffffff; }
-:root[data-theme="dark"] .textLink { border-color: #294550; }
-:root[data-theme="dark"] .textLink:hover { border-color: var(--sunset-drive); }
 :root[data-theme="dark"] .siteFooter { background: #08121A; border-top: 1px solid var(--line); }
 :root[data-theme="dark"] .skeleton { background: linear-gradient(110deg,#10232E 20%,#1E3540 45%,#10232E 70%); background-size: 240% 100%; }
 :root[data-theme="dark"] .emptyResults { border-color: #294550; }
@@ -435,7 +432,6 @@ dialog::backdrop { background: #0d120fb3; backdrop-filter: blur(8px); animation:
 .band { display: inline-block; width: 16px; height: 3px; background: var(--band); vertical-align: middle; flex-shrink: 0; }
 .kicker .band { margin-right: 2px; }
 .filters .band { margin-right: 8px; }
-.storeButton { min-height: 44px; padding: 0 18px; font-size: .9375rem; gap: 0; }
 .loadingBar { width: min(420px, 100%); height: 6px; background: var(--paper-2); overflow: hidden; margin: 6px 0; }
 .loadingBar .raya { height: 100%; transform-origin: left; animation: fillBar 1.6s cubic-bezier(.4,0,.2,1) infinite; }
 @keyframes fillBar { 0% { transform: scaleX(0); opacity: 1; } 75% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
@@ -492,7 +488,7 @@ dialog::backdrop { background: #0d120fb3; backdrop-filter: blur(8px); animation:
   html { scroll-behavior: auto; } *,*::before,*::after { animation: none!important; transition: none!important; }
   .linkPending { opacity: 1; }}
 
-@media (max-width: 960px) {  .storeButton { display: none; }
+@media (max-width: 960px) {
   .catalogHeroDupla { height: 46%; }
 }
 
