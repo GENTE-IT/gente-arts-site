@@ -12,5 +12,5 @@ export default function GiantMark() {
       gsap.to(".giantFill", { width: "100%", ease: "none", scrollTrigger: { trigger: root.current, start: "top 60%", end: "top 25%", scrub: true } });
     });
   }, { scope: root });
-  return <div className="giantMark" ref={root} aria-hidden="true"><span className="giantWord">GENTE.ARTS<i className="giantFill">GENTE.ARTS</i></span><small>Drop 01 · Leonida · Hecho en tandas pequeñas</small></div>;
+  return <div className="giantMark" ref={root} aria-hidden="true"><span className="giantWord">GENTE.ARTS<i className="giantFill">GENTE.ARTS</i></span><small>Hecho para Leonida</small></div>;
 }

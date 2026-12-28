@@ -1,6 +1,6 @@
 import ProductCatalog from "../../components/ProductCatalog";
+import Media from "../../components/Media";
 import Halftone from "../../components/brand/Halftone";
-import Logo from "../../components/brand/Logo";
 import Icon from "../../components/Icon";
 import ScrollMotion from "../../components/motion/ScrollMotion";
 import { products, fullName, categoryOf } from "../../data/products";
@@ -23,9 +23,9 @@ export async function generateMetadata({ searchParams }) {
 
 export default function GtaVPage() {
   return <main id="contenido">
-    <section className="catalogHero catalogHeroFlat tone-teal gtaVHero">
-      <Halftone className="halftoneTop"/>
-      <Logo variant="silueta" title="" className="catalogHeroDupla"/>
+    <section className="catalogHero gtaVHero" data-parallax-box>
+      <Media src="/assets/gta-v-hero.jpg" alt="Los Santos de noche" eager parallax={0.1} scale position="50% 45%"/>
+      <div className="catalogHeroShade"/>
       <div className="catalogHeroCopy">
         <div><p className="kicker">FiveM · ESX / QBCore</p><h1 data-split>GTA V</h1></div>
         <a href="#catalogo" className="circleArrow" aria-label="Ir al catálogo"><Icon name="down"/></a>
@@ -35,7 +35,7 @@ export default function GtaVPage() {
     <ProductCatalog products={products.filter(product => product.game === "gta-v")}/>
     <section className="catalogBand catalogBandFlat">
       <Halftone color="var(--sunset-drive)"/>
-      <div className="catalogBandCopy"><h2 data-split>Proyectos a medida</h2><a className="button mintButton" href={`mailto:${email}?subject=Proyecto%20a%20medida`} data-reveal>Contactar <Icon name="diagonal"/></a></div>
+      <div className="catalogBandCopy"><h2 data-split>Proyectos a medida</h2><a className="button primaryButton" href={`mailto:${email}?subject=Proyecto%20a%20medida`} data-reveal>Contactar <Icon name="diagonal"/></a></div>
     </section>
     <ScrollMotion/>
   </main>;

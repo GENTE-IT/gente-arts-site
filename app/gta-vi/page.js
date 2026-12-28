@@ -1,5 +1,5 @@
+import Media from "../../components/Media";
 import Halftone from "../../components/brand/Halftone";
-import Logo from "../../components/brand/Logo";
 import StudioLink from "../../components/StudioLink";
 import Icon from "../../components/Icon";
 import ScrollMotion from "../../components/motion/ScrollMotion";
@@ -10,14 +10,14 @@ export const metadata = { title: "GTA VI — En preparación", description: "Pre
 
 export default function GtaViPage() {
   return <main id="contenido">
-    <section className="catalogHero catalogHeroFlat tone-red gtaViHero">
-      <Halftone className="halftoneTop"/>
-      <Logo variant="silueta" title="" className="catalogHeroDupla"/>
-      <div className="catalogHeroCopy"><div><p className="kicker">Leonida · Vice City</p><h1 data-split>GTA VI</h1></div></div>
+    <section className="catalogHero gtaViHero" data-parallax-box>
+      <Media src="/assets/gta-vi-hero.jpg" alt="Jason y Lucía, ilustración oficial de GTA VI" eager parallax={0.1} scale position="50% 30%"/>
+      <div className="catalogHeroShade"/>
+      <div className="catalogHeroCopy"><h1 data-split>GTA VI</h1></div>
       <Raya className="heroRaya"/>
     </section>
     <section className="viComing">
-      <div className="viVisual viVisualFlat" aria-hidden="true"><Halftone corner color="var(--sunset-drive)"/><span className="viDrop">Drop 01</span></div>
+      <div className="viVisual" data-parallax-box data-img-reveal><Media src="/assets/gta-vi-portrait.jpg" alt="Personajes de GTA VI en el puerto de Vice City" sizes="(max-width: 800px) 100vw, 45vw" parallax={0.08}/></div>
       <div className="viCopy">
         <h2 data-split>En preparación</h2>
         <p data-reveal>Mapeados, scripts y ropa para tu servidor en Leonida. Aún no hay fecha de entrega.</p>

@@ -3,7 +3,7 @@ import Rayas from "../brand/Rayas";
 import { categoryOf } from "../../data/products";
 
 /*
- * Portada diseñada de un recurso, como la funda de un disco: Midnight, la trama de puntos
+ * Portada diseñada de un recurso, como la funda de un disco: fondo del tema, la trama de puntos
  * en el color de su categoría, su número y su nombre. Sustituye a las imágenes del juego
  * hasta que haya capturas propias.
  */

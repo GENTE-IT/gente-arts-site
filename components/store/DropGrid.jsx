@@ -47,7 +47,7 @@ export default function DropGrid({ products }) {
 
   return <section className="dropGrid" id="tienda" ref={root}>
     <header className="gridHead">
-      <h2 className="gridTitle" data-reveal>Drop 01</h2>
+      <h2 className="gridTitle" data-reveal>Productos</h2>
       <div className="chips" role="tablist" aria-label="Categorías" data-reveal>{filters.map(([value, label]) => <button key={value} role="tab" aria-selected={filter === value} className={`chip ${filter === value ? "isOn" : ""}`} onClick={() => pick(value)}>{label}</button>)}</div>
     </header>
     <div className="gridItems">

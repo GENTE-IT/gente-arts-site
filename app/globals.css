@@ -83,7 +83,6 @@ main { min-height: 50vh; }
 /* Trama de puntos en diagonal (guía, cap. 5). La forma la da la máscara; el color, la familia de la sección. */
 .halftone { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--halftone-color, var(--tone-mid)); -webkit-mask: url("/brand/halftone.svg") right bottom / cover no-repeat; mask: url("/brand/halftone.svg") right bottom / cover no-repeat; }
 .halftoneFlip { transform: scaleX(-1); }
-.halftoneTop { transform: scaleY(-1); }
 /* Las tres rayas del ≡ de ARTS, en un solo color: separador, viñeta y carga. */
 .rayas { display: inline-flex; flex-direction: column; gap: calc(var(--rayas-size, 24px) * .14); width: var(--rayas-size, 24px); flex-shrink: 0; color: var(--rayas-color, currentColor); }
 .rayas i { display: block; height: calc(var(--rayas-size, 24px) * .16); border-radius: calc(var(--rayas-size, 24px) * .05); background: currentColor; }
@@ -438,21 +437,11 @@ dialog::backdrop { background: #0d120fb3; backdrop-filter: blur(8px); animation:
 .loadingBar { width: min(420px, 100%); height: 6px; background: var(--paper-2); overflow: hidden; margin: 6px 0; }
 .loadingBar .raya { height: 100%; transform-origin: left; animation: fillBar 1.6s cubic-bezier(.4,0,.2,1) infinite; }
 @keyframes fillBar { 0% { transform: scaleX(0); opacity: 1; } 75% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
-.catalogHeroFlat { background: var(--midnight); color: #fff; }
-.catalogHeroFlat .kicker { color: var(--hormigon); }
-.catalogHeroFlat .halftone { opacity: .45; }
-.catalogHeroFlat .catalogHeroCopy h1 { font-size: var(--text-hero); line-height: var(--lh-tight); letter-spacing: -.05em; }
-.catalogHeroFlat .circleArrow:hover { background: #fff; color: var(--midnight); }
-.catalogHeroDupla { position: absolute; right: var(--pad); bottom: var(--raya-h); z-index: 1; --x: clamp(44px, 9vw, 150px); color: var(--tone-soft); pointer-events: none; }
-.tone-red .catalogHeroDupla { color: var(--vice-pink); }
-/* Botón sobre Midnight (guía: Mint con texto Midnight) */
-.mintButton { background: var(--mint-pixel); color: var(--midnight); }
-.mintButton:hover { background: var(--west-coast); color: var(--midnight); transform: translateY(-2px); }
-/* Bandas planas sobre Midnight con trama */
-.catalogBandFlat { height: auto; min-height: 0; padding: var(--section-y) var(--pad); background: var(--midnight); color: #fff; }
+.catalogHeroFlat { background: var(--midnight); }
+.catalogHeroDupla { position: absolute; right: var(--pad); bottom: var(--raya-h); height: min(68%, 520px); width: auto; color: #fff; }
+/* Bandas con la trama de puntos sobre el fondo de la página (sigue el tema) */
+.catalogBandFlat { height: auto; min-height: 0; padding: var(--section-y) var(--pad); background: var(--paper); color: var(--ink); }
 .catalogBandFlat .catalogBandCopy h2, .catalogBandFlat .viBandCopy h2 { font-size: var(--text-section); line-height: var(--lh-tight); letter-spacing: -.045em; }
-.viVisualFlat { background: var(--midnight); display: flex; align-items: flex-end; padding: 8%; }
-.viDrop { position: relative; font: 700 var(--text-display)/.9 var(--font-display); letter-spacing: -.05em; color: #fff; }
 .catalogHero .heroRaya { z-index: 4; }
 .catalogHero .catalogHeroCopy { bottom: calc(44px + var(--raya-h)); }
 .catalogHeroFlat .catalogHeroCopy { right: 50%; justify-content: flex-start; gap: 28px; }
@@ -502,8 +491,7 @@ dialog::backdrop { background: #0d120fb3; backdrop-filter: blur(8px); animation:
   .linkPending { opacity: 1; }}
 
 @media (max-width: 960px) {  .storeButton { display: none; }
-  .catalogHeroDupla { --x: clamp(36px, 11vw, 70px); }
-  .catalogHeroFlat .catalogHeroCopy { right: var(--pad); }
+  .catalogHeroDupla { height: 46%; }
 }
 
 @media (max-width: 370px) {
@@ -521,5 +509,3 @@ dialog::backdrop { background: #0d120fb3; backdrop-filter: blur(8px); animation:
 /* Variante de esquina: los puntos crecen desde abajo a la derecha (portadas y tarjetas). */
 .halftoneCorner { -webkit-mask-image: url("/brand/halftone-corner.svg"); mask-image: url("/brand/halftone-corner.svg"); }
 
-/* Sobre Midnight el foco y los acentos pasan a Mint para mantener el contraste (también en tema claro). */
-.dropHero, .catalogHeroFlat, .catalogBandFlat, .viVisualFlat, .cover { --accent: var(--mint-pixel); }

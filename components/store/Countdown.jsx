@@ -30,10 +30,10 @@ export default function Countdown({ email }) {
   const remind = event => {
     event.preventDefault();
     const address = new FormData(event.currentTarget).get("email");
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Avísame del siguiente drop de ${GAME.label}`)}&body=${encodeURIComponent(`Avisadme cuando salga la siguiente tanda en: ${address}`)}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Avísame del próximo lanzamiento de ${GAME.label}`)}&body=${encodeURIComponent(`Avisadme del próximo lanzamiento en: ${address}`)}`;
   };
   return <section className="dropNext" id="proximo">
-    <h2 data-reveal="fade">Próximo drop</h2>
+    <h2 data-reveal="fade">Próximo lanzamiento</h2>
     <time dateTime={target?.toISOString()} data-reveal>{when} · 18:00</time>
     <div className="countdown" role="timer" aria-live="off" data-reveal-group>
       {parts.map((value, index) => (
