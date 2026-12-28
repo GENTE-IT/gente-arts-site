@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "../motion/gsap";
 import ProductCover from "./ProductCover";
+import Rayas from "../brand/Rayas";
 import Icon from "../Icon";
 import { money, useShop } from "../ShopProvider";
 import { categoryOf } from "../../data/products";
@@ -54,15 +55,13 @@ export default function Showcase({ products }) {
         {products.map(item => <div key={item.id} className="showcaseSlide" style={{ "--tone": item.tone }}><ProductCover product={item} size="lg"/></div>)}
       </div>
       <div className="showcaseCopy" key={product.id}>
-        <p className="dropKicker"><strong>{String(index + 1).padStart(2, "0")}</strong> / {String(n).padStart(2, "0")} · {category.plural} · {GAME.label}</p>
+        <p className="showcaseCat" style={{ "--cover": category.band }}><Rayas size={16}/>{category.label}</p>
         <h2 className="showcaseName">{product.name}</h2>
         <p className="showcasePrice"><strong>{money(product.price)}</strong></p>
         <p className="showcaseDesc">{product.description}</p>
-        <p className="dropLabel">Incluye</p>
-        <ul className="chips chipsStatic" aria-label="Qué incluye">{product.features.filter(item => !/ESX|QBCore|FiveM/i.test(item)).slice(0, 3).map(item => <li key={item} className="chip">{item}</li>)}</ul>
-        <p className="dropLabel">Versión · <span>{product.version}</span> · Entrega · <span>al lanzamiento de {GAME.label}</span></p>
-        <p className="showcaseMeta">{product.resource} · {GAME.place}</p>
-        <button className="button darkButton showcaseAdd" onClick={() => add(product)}>Reservar · {money(product.price)} <Icon name="bag" size={18}/></button>
+        <ul className="showcaseList" aria-label="Qué incluye">{product.features.filter(item => !/ESX|QBCore|FiveM/i.test(item)).slice(0, 3).map(item => <li key={item}>{item}</li>)}</ul>
+        <p className="showcaseMeta">v{product.version} · Entrega al lanzamiento de {GAME.label}</p>
+        <button className="button primaryButton showcaseAdd" onClick={() => add(product)}>Reservar · {money(product.price)} <Icon name="bag" size={18}/></button>
       </div>
       <nav className="showcaseNav" aria-label="Todos los recursos">
         <button className="iconButton" onClick={() => go(index - 1)} aria-label="Recurso anterior"><Icon name="back" size={18}/></button>
