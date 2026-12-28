@@ -1,20 +1,7 @@
-/*
- * Logo GENTE.ARTS (documento «gente-arch-OK»): lettering GENTE / ≡ARTS y la silueta de la dupla,
- * uno señalando al cielo. Los vectores viven en public/brand/*.svg y se pintan como máscara CSS con
- * background currentColor, así el mismo archivo sirve en positivo (tinta Noche sobre claro), en
- * negativo (Coral sobre Noche, la primera pareja del documento) y sobre fotografía (blanco).
- * `x` es la unidad (px o cualquier longitud CSS): la altura de cada versión es x·k.
- *
- *   marca    — lettering + silueta a la derecha (cabecera, pie)
- *   wordmark — solo el lettering (tarjetas, espacios estrechos)
- *   silueta  — solo la dupla (portada, 404, estados vacíos)
- *
- * `on`: "auto" sigue el tema; "light" / "dark" fuerzan la tinta de ese tema; "photo" es blanco sobre imagen.
- */
 export const MARKS = {
-  marca: { file: "/brand/marca.svg", w: 387.5, h: 204.3, k: 2 },
-  wordmark: { file: "/brand/wordmark.svg", w: 298.9, h: 94.4, k: 1 },
-  silueta: { file: "/brand/silueta.svg", w: 263.1, h: 363.3, k: 3 },
+  marca: { file: "/brand/marca.svg", w: 649.25, h: 344, k: 2 },
+  wordmark: { file: "/brand/wordmark.svg", w: 383.25, h: 122.25, k: 1 },
+  silueta: { file: "/brand/silueta.svg", w: 243, h: 334.25, k: 3 },
 };
 const ALIAS = { horizontal: "marca", principal: "marca", isotipo: "silueta" };
 
@@ -28,5 +15,5 @@ export default function Logo({ variant = "marca", x = 28, on = "auto", className
 
 /** Lettering pequeño en línea (tarjetas), a altura de texto. `mono` = siempre blanco, para ir sobre fotografía. */
 export function Wordmark({ className = "", mono = false }) {
-  return <Logo variant="wordmark" x="2.1em" on={mono ? "photo" : "auto"} className={className} title=""/>;
+  return <Logo variant="wordmark" x={39} on={mono ? "photo" : "dark"} className={className} title=""/>;
 }

@@ -27,6 +27,7 @@ export default function LetterHero({ count }) {
       gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } })
         .to(".dropHeroWord", { yPercent: -18, scale: 0.92, autoAlpha: 0, ease: "none" }, 0)
         .to(".dropHeroMeta", { autoAlpha: 0, y: -20, ease: "none" }, 0);
+      return () => window.removeEventListener(READY_EVENT, start);
     });
   }, { scope: root });
 

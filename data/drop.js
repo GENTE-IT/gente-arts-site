@@ -50,8 +50,6 @@ export const reviews = [
   { quote: "El dispatch llegó documentado hasta el último evento. Lo adaptamos a nuestra policía en una tarde.", author: "Sara M.", server: "Blaine County", id: "pulse-dispatch" },
 ].map(review => ({ ...review, product: byId(review.id) }));
 
-export const marqueeItems = ["Preparado para GTA VI", "Leonida · Vice City", "Reserva abierta", "Sin temporadas"];
-
 // Siguiente tanda: el viernes que viene a las 18:00, hora local.
 export function nextDrop(from = new Date()) {
   const date = new Date(from);

@@ -1,16 +1,28 @@
 import "./globals.css";
-import { Archivo, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import ShopProvider from "../components/ShopProvider";
 import ThemeProvider, { themeBootScript } from "../components/ThemeProvider";
 import { SiteHeader, SiteFooter } from "../components/SiteShell";
 
-// Typography from the «gente-arch-OK» document: Archiv Grotesk for headlines,
-// buttons and menus (Archivo from Google Fonts stands in until the licensed
-// files arrive), IBM Plex Sans for text and interface, JetBrains Mono for
-// versions, resource names and labels.
-const archivo = Archivo({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-archivo", display: "swap" });
-const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-plex", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", weight: ["400", "500"] });
+const archiv = localFont({
+  src: [
+    { path: "./fonts/ArchivGrotesk-SemiBold.otf", weight: "600" },
+    { path: "./fonts/ArchivGrotesk-Bold.otf", weight: "700" },
+  ],
+  variable: "--font-archiv",
+  display: "swap",
+});
+
+const plex = localFont({
+  src: [
+    { path: "./fonts/IBMPlexSans-Regular.ttf", weight: "400" },
+    { path: "./fonts/IBMPlexSans-Medium.ttf", weight: "500" },
+    { path: "./fonts/IBMPlexSans-SemiBold.ttf", weight: "600" },
+    { path: "./fonts/IBMPlexSans-Bold.ttf", weight: "700" },
+  ],
+  variable: "--font-plex",
+  display: "swap",
+});
 
 export const metadata = {
   metadataBase: new URL("https://gente-arts-site-psi.vercel.app"),
@@ -21,8 +33,8 @@ export const metadata = {
   twitter: { card: "summary_large_image", title: "GENTE.ARTS — Hecho por gente, para tu servidor." }
 };
 
-export const viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#F5F4F0" }, { media: "(prefers-color-scheme: dark)", color: "#0A0A0C" }], width: "device-width", initialScale: 1 };
+export const viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#08121A" }], width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }) {
-  return <html lang="es" className={`${archivo.variable} ${plex.variable} ${mono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeBootScript }}/></head><body><ThemeProvider><ShopProvider><a className="skipLink" href="#contenido">Saltar al contenido</a><SiteHeader/>{children}<SiteFooter/></ShopProvider></ThemeProvider></body></html>;
+  return <html lang="es" className={`${archiv.variable} ${plex.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeBootScript }}/></head><body><ThemeProvider><ShopProvider><a className="skipLink" href="#contenido">Saltar al contenido</a><SiteHeader/>{children}<SiteFooter/></ShopProvider></ThemeProvider></body></html>;
 }
