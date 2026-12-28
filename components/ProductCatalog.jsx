@@ -20,11 +20,13 @@ const FRAMEWORKS = [{ value: "all", label: "Todos" }, { value: "ESX", label: "ES
 const fitsFramework = (product, framework) => framework === "all" || product.compat.includes(framework) || !product.compat.some(item => item === "ESX" || item === "QBCore");
 const normalize = value => value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 
-// Opens a product when the URL carries ?p=<id> (used by the featured rail on the home page).
-function DeepLink({ products, onSelect }) {
+// Abre un producto con ?p=<id> y aplica una categoría con ?cat=<id> (enlaces desde la portada).
+function DeepLink({ products, onSelect, onCategory }) {
   const params = useSearchParams();
   const id = params.get("p");
+  const cat = params.get("cat");
   useEffect(() => { const match = products.find(product => product.id === id); if (match) onSelect(match); }, [id, products, onSelect]);
+  useEffect(() => { if (cat && categories[cat]) onCategory(cat); }, [cat, onCategory]);
   return null;
 }
 
@@ -45,7 +47,7 @@ export default function ProductCatalog({ products }) {
   const open = useCallback(product => { setFlipped(false); setSelected(product); }, []);
 
   return <section className="catalogPageStore" id="catalogo" aria-labelledby="catalog-title">
-    <Suspense fallback={null}><DeepLink products={products} onSelect={open}/></Suspense>
+    <Suspense fallback={null}><DeepLink products={products} onSelect={open} onCategory={setFilter}/></Suspense>
     <div className="sectionHeading"><h2 id="catalog-title" data-split>Catálogo</h2></div>
     <div className="catalogControls" data-reveal="fade"><div className="filters"><JellyRadio items={filters.filter(([value]) => value === "all" || products.some(product => product.category === value)).map(([value, label]) => ({ value, label: <>{value !== "all" && <Raya band={categories[value].band}/>}{label}<span className="filterCount">{products.filter(product => value === "all" || product.category === value).length}</span></> }))} value={filter} onChange={setFilter} ariaLabel="Filtrar catálogo" chipColor="var(--paper-2)" activeColor="var(--ink)" textColor="var(--nav-text)" activeTextColor="var(--ink-contrast)" size="md" gap={4} radius={18} swell={0.14} barge={4} shrink={0.04} jelly={1} bounce={0.28} stagger={20} stiffness={560}/></div><label className="search"><Icon name="search" size={18}/><input value={query} onChange={event => setQuery(event.target.value)} type="search" placeholder="Buscar un producto…" aria-label="Buscar producto"/></label></div>
     <div className="catalogMeta"><p role="status" aria-live="polite">{visible.length} {visible.length === 1 ? "producto" : "productos"} <span>· Precios de muestra</span></p><div className="catalogSelects"><Select label="Framework" value={framework} options={FRAMEWORKS} onChange={setFramework}/><Select label="Ordenar por" value={sort} options={SORTS} onChange={setSort}/></div></div>

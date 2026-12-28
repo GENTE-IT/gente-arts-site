@@ -73,20 +73,6 @@
 .showcaseTab.isOn, .showcaseTab:hover { opacity: 1; border-color: var(--ink); transform: translateY(-3px); }
 
 /* Pruébalo: cambio de framework */
-.switch { position: relative; }
-.switchStage { position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) minmax(0, .8fr); align-items: center; gap: clamp(20px, 4vw, 60px); padding: 90px var(--pad) 40px; overflow: hidden; }
-.switchGhost { position: absolute; right: -2vw; top: 50%; transform: translateY(-50%); font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 10vw, 9rem); letter-spacing: -.04em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px var(--line); pointer-events: none; }
-.switchCopy h2 { margin: 14px 0 12px; font-weight: 700; font-size: var(--text-title); line-height: 1.15; letter-spacing: -.03em; }
-.switchVisual { position: relative; aspect-ratio: .8; max-height: calc(100svh - 160px); border-radius: 24px; overflow: hidden; background: var(--tone); transition: background .6s; box-shadow: 0 40px 80px -40px #0000004d; }
-.switchSlide { position: absolute; inset: 0; background: var(--tone); will-change: transform, opacity; }
-.switchSlide .media { position: absolute; inset: 0; }
-.switchBuy h3 { font-size: var(--text-subtitle); font-weight: 700; letter-spacing: -.02em; }
-.switchFw { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15px; color: var(--muted); }
-.switchFw i { width: 12px; height: 12px; border-radius: 50%; transition: background .6s; }
-.switchPrice { margin: 12px 0 18px; font-family: var(--font-display); font-size: var(--text-title-sm); font-weight: 700; }
-.switchDots { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; gap: 10px; }
-.switchDots button { width: 14px; height: 14px; padding: 0; border: 2px solid var(--tone); border-radius: 50%; background: transparent; transition: background .2s; }
-.switchDots button.isOn { background: var(--tone); }
 
 /* Lookbook */
 .lookbook { padding: 80px var(--pad) 56px; }
@@ -248,8 +234,6 @@
 
 @media (max-width: 1100px) {
   .gridItems { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .switchStage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .switchCopy { grid-column: 1 / -1; max-width: 520px; }
 }
 @media (max-width: 900px) {
   .fan { flex-wrap: nowrap; }
@@ -257,9 +241,6 @@
   .showcaseStage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; padding-top: 40px; min-height: auto; gap: 28px; }
   .showcaseNav { justify-content: flex-start; max-width: 100%; overflow-x: auto; padding-bottom: 6px; }
   .showcaseVisual { aspect-ratio: .9; max-height: none; }
-  .switchStage { grid-template-columns: 1fr; min-height: auto; padding-top: 40px; }
-  .switchGhost { top: 30%; }
-  .switchDots { position: static; transform: none; justify-content: center; margin-top: 10px; }
   .look, .lookRight { grid-template-columns: 1fr; gap: 16px; padding: 40px 0; }
   .lookRight .lookFigure { order: 0; }
   .railStage { min-height: auto; padding-top: 60px; }
@@ -335,3 +316,29 @@
 
 :root[data-theme="dark"] .cover { box-shadow: inset 0 0 0 1px #ffffff1a; }
 :root[data-theme="dark"] .coverName { text-shadow: 0 2px 16px #08121A80; }
+
+/* Lo que hacemos: categorías con su familia de color; fondo del tema */
+.cats { position: relative; background: var(--paper); color: var(--ink); }
+.catStage { display: flex; flex-direction: column; gap: var(--space-7); padding: var(--section-y) var(--pad); }
+.catHead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid var(--line); }
+.catTitle { font: 700 var(--text-section)/var(--lh-tight) var(--font-display); letter-spacing: -.04em; }
+.catSteps { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.catSteps button { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: 600 .9375rem/1 var(--font-display); cursor: pointer; transition: color .3s, border-color .3s; }
+.catSteps button i { width: 22px; height: 3px; border-radius: 2px; background: var(--tone); transition: width .4s var(--ease-out); }
+.catSteps button.isOn { color: var(--ink); border-color: var(--tone); }
+.catSteps button.isOn i { width: 34px; }
+.catSlides { display: grid; gap: var(--space-9); }
+.catSlide { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(24px, 5vw, 80px); }
+.catWord { margin: 0 0 var(--space-5); padding-bottom: .08em; font: 700 clamp(64px, 11vw, 184px)/.95 var(--font-display); letter-spacing: -.05em; color: var(--tone); }
+.catLine { max-width: 30ch; margin: 0 0 var(--space-6); font: 400 var(--text-lead)/1.4 var(--font-body); }
+.catPanel { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template: "count rayas" auto ". ." 1fr "names names" auto / 1fr auto; aspect-ratio: 1; padding: 8%; border-radius: var(--radius-lg, 24px); background: var(--paper-2); }
+.catCount { grid-area: count; font: 700 clamp(28px, 3vw, 44px)/1 var(--font-display); color: var(--tone); }
+.catPanel .rayas { grid-area: rayas; }
+.catNames { grid-area: names; margin: 0; padding: 0; list-style: none; font: 700 clamp(22px, 2.4vw, 36px)/1.1 var(--font-display); letter-spacing: -.02em; }
+:root[data-theme="dark"] .catPanel { box-shadow: inset 0 0 0 1px #ffffff1a; }
+/* Fijada en escritorio: las diapositivas se superponen y el scroll las cambia */
+.cats.isPinned .catStage { height: 100svh; padding-top: calc(var(--space-9) + 24px); padding-bottom: var(--space-7); }
+.cats.isPinned .catSlides { position: relative; flex: 1; min-height: 0; }
+.cats.isPinned .catSlide { position: absolute; inset: 0; }
+.cats.isPinned .catPanel { max-height: 100%; justify-self: end; }
+@media (max-width: 899px) { .catSlide { grid-template-columns: 1fr; } .catPanel { aspect-ratio: 4 / 3; } }
