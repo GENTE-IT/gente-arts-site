@@ -24,14 +24,34 @@
   --font-display: var(--font-archiv, "Archiv Grotesk"), Arial, sans-serif;
   --font-body: var(--font-plex, "IBM Plex Sans"), Arial, system-ui, sans-serif;
   --logo-ink: var(--ink);
-  --text-display: clamp(2rem, 1.75rem + 1vw, 2.5rem);
-  --text-title: clamp(1.5rem, 1.25rem + 1vw, 2rem);
-  --text-title-sm: clamp(1.25rem, 1.125rem + .5vw, 1.5rem);
+
+  /* Escala tipográfica fluida (360 px → 1440 px). Archiv Grotesk en titulares y botones, Plex en texto. */
+  --text-hero: clamp(3.5rem, 1.5rem + 8.9vw, 8.5rem);
+  --text-section: clamp(2.5rem, 1.67rem + 3.7vw, 5rem);
+  --text-display: clamp(2.25rem, 1.6rem + 2.9vw, 4rem);
+  --text-title: clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem);
+  --text-title-sm: clamp(1.25rem, 1.15rem + .45vw, 1.5rem);
+  --text-lead: clamp(1.125rem, 1.04rem + .37vw, 1.375rem);
   --text-subtitle: 1.125rem;
   --text-body: 1rem;
   --text-secondary: .875rem;
-  --text-label: .75rem;
+  --text-label: .8125rem;
+  --lh-tight: .9; --lh-heading: 1.05; --lh-body: 1.6;
+  --measure: 62ch;
+
+  /* Espaciado en múltiplos de 8 */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px; --space-10: 128px;
+  --section-y: clamp(80px, 4.5rem + 5vw, 160px);
+  --container: 1440px;
+  --control-h: 48px;
+
+  /* Familia de color de cada sección (guía, cap. 4): se cambia con .tone-* */
+  --tone-strong: var(--deep-code); --tone-mid: var(--glitch); --tone-soft: var(--mint-pixel); --tone-on: #fff;
 }
+.tone-teal { --tone-strong: var(--deep-code); --tone-mid: var(--glitch); --tone-soft: var(--mint-pixel); --tone-on: #fff; }
+.tone-warm { --tone-strong: var(--sunset-drive); --tone-mid: var(--vice-pink); --tone-soft: var(--west-coast); --tone-on: var(--midnight); }
+.tone-red { --tone-strong: var(--redline); --tone-mid: var(--street-pop); --tone-soft: var(--vice-pink); --tone-on: #fff; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
@@ -60,6 +80,14 @@ main { min-height: 50vh; }
 .skipLink:focus { transform: none; }
 
 /* Brand atoms */
+/* Trama de puntos en diagonal (guía, cap. 5). La forma la da la máscara; el color, la familia de la sección. */
+.halftone { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--halftone-color, var(--tone-mid)); -webkit-mask: url("/brand/halftone.svg") right bottom / cover no-repeat; mask: url("/brand/halftone.svg") right bottom / cover no-repeat; }
+.halftoneFlip { transform: scaleX(-1); }
+/* Las tres rayas del ≡ de ARTS, en un solo color: separador, viñeta y carga. */
+.rayas { display: inline-flex; flex-direction: column; gap: calc(var(--rayas-size, 24px) * .14); width: var(--rayas-size, 24px); flex-shrink: 0; color: var(--rayas-color, currentColor); }
+.rayas i { display: block; height: calc(var(--rayas-size, 24px) * .16); border-radius: calc(var(--rayas-size, 24px) * .05); background: currentColor; }
+.rayasRule { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.rayasRule i { display: block; height: 4px; border-radius: 2px; background: currentColor; }
 .figures { display: block; }
 .stripes { display: inline-flex; flex-direction: column; gap: calc(var(--stripes-size, 28px) * .08); width: var(--stripes-size, 28px); flex-shrink: 0; }
 .stripes i { display: block; height: calc(var(--stripes-size, 28px) * .2); border-radius: 2px; background: var(--street-pop); }
@@ -83,7 +111,7 @@ main { min-height: 50vh; }
 .splitWord { will-change: transform; }
 
 /* Buttons */
-.button { display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding: 12px 20px; border: 1px solid transparent; font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 8px; transition: background .25s, color .25s, transform .3s var(--ease-out), border-color .25s; }
+.button { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--control-h); padding: 0 24px; border: 1px solid transparent; font-family: var(--font-display); font-size: 1rem; font-weight: 700; letter-spacing: -.005em; line-height: 1; border-radius: var(--radius); transition: background .25s, color .25s, transform .3s var(--ease-out), border-color .25s; }
 .button svg { transition: transform .3s var(--ease-out); }
 .button:hover svg { transform: translate(2px,-2px); }
 .darkButton, .primaryButton { background: var(--action); color: var(--action-text); }
@@ -181,7 +209,7 @@ main { min-height: 50vh; }
 .footerTop>div>p { font-size: 15px; line-height: 1.6; color: var(--muted); }
 .footerLinks { display: flex; gap: clamp(45px,9vw,140px); }
 .footerLinks>div { display: flex; flex-direction: column; gap: 14px; }
-.footerLinks h3 { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.footerLinks h3 { font-family: var(--font-display); font-size: var(--text-label); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
 .footerLinks a { font-size: 14px; display: flex; align-items: center; gap: 12px; transition: color .2s; }
 .footerLinks a:hover { color: var(--ink); }
 .footerBottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 35px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--muted); }
@@ -264,7 +292,7 @@ dialog::backdrop { background: #0d120fb3; backdrop-filter: blur(8px); animation:
 .description { font-size: var(--text-body); line-height: 1.65; color: var(--muted); }
 .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin: 26px 0; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .specs div { display: flex; flex-direction: column; gap: 4px; }
-.specs dt { font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.specs dt { font-family: var(--font-body); font-size: var(--text-label); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .specs dd { font-family: var(--font-body); font-size: 13px; }
 .specs .band { display: none; }
 .specs dd { margin: 0; font-size: 14px; font-weight: 600; }
@@ -401,7 +429,7 @@ dialog::backdrop { background: #0d120fb3; backdrop-filter: blur(8px); animation:
 .band { display: inline-block; width: 16px; height: 3px; background: var(--band); vertical-align: middle; flex-shrink: 0; }
 .kicker .band { margin-right: 2px; }
 .filters .band { margin-right: 8px; }
-.storeButton { min-height: 38px; padding: 8px 16px; font-size: 12px; gap: 0; }
+.storeButton { min-height: 44px; padding: 0 18px; font-size: .9375rem; gap: 0; }
 .loadingBar { width: min(420px, 100%); height: 6px; background: var(--paper-2); overflow: hidden; margin: 6px 0; }
 .loadingBar .raya { height: 100%; transform-origin: left; animation: fillBar 1.6s cubic-bezier(.4,0,.2,1) infinite; }
 @keyframes fillBar { 0% { transform: scaleX(0); opacity: 1; } 75% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
