@@ -55,9 +55,9 @@ export default function AccessCard({ product, tilt = true, flipped = false, idle
         <div className="cardFace cardFront">
           <Media src={product.image} alt="" sizes={sizes} eager={eager} position="50% 40%"/>
           <span className="cardShade" aria-hidden="true"/>
-          <header className="cardHead"><span className="cardLabel"><Raya band={category.band}/>{category.label}</span><span className="cardMono">v{product.version}</span></header>
+          <header className="cardHead"><span className="cardLabel"><Raya band={category.band}/>{category.label}</span></header>
           <div className="cardTitle"><h3>{product.name}</h3></div>
-          <footer className="cardFoot"><Wordmark mono className="cardWordmark"/><span className="cardMono">{product.resource}</span><strong className="cardPrice">{money(product.price)}</strong></footer>
+          <footer className="cardFoot"><Wordmark mono className="cardWordmark"/><strong className="cardPrice">{money(product.price)}</strong></footer>
           <Raya className="cardRaya"/>
         </div>
         <div className="cardFace cardBack">

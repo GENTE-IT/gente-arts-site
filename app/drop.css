@@ -135,6 +135,7 @@
 .gridHead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-5); margin-bottom: var(--space-7); padding-bottom: var(--space-5); border-bottom: 1px solid var(--line); }
 .gridTitle { font-size: var(--text-section); font-weight: 700; line-height: var(--lh-tight); letter-spacing: -.045em; }
 .gridHead .chips { margin: 0; }
+.gridTitleRow { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3) var(--space-6); }
 .gridItems { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
 .gridCard { position: relative; }
 .gridCard[hidden] { display: none; }

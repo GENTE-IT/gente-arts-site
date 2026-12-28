@@ -20,7 +20,7 @@ export default function Home() {
   return <main id="contenido" className="drop">
     <StoreProvider products={drop}>
     <LetterHero count={drop.length}/>
-    <DropGrid products={drop}/>
+    <DropGrid products={drop.filter(product => product.featured)}/>
     <Showcase products={drop}/>
     <Countdown email={email}/>
     <GiantMark/>

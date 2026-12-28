@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, Flip, ScrollTrigger, useGSAP, MOTION_OK } from "../motion/gsap";
 import ProductCover from "./ProductCover";
+import StudioLink from "../StudioLink";
+import Icon from "../Icon";
 import { money, useShop } from "../ShopProvider";
 import { categories, categoryOf } from "../../data/products";
 import { useStore } from "./StoreProvider";
 
 const filters = [["all", "Todo"], ...Object.entries(categories).map(([value, category]) => [value, category.plural])];
 
-// Tienda en rejilla con filtros por categoría. Las tarjetas entran escalonadas y, al filtrar, se recolocan con Flip en lugar de reaparecer.
+// Destacados de la portada en rejilla, con filtros por las categorías que tienen productos. Las tarjetas entran escalonadas y, al filtrar, se recolocan con Flip en lugar de reaparecer.
 export default function DropGrid({ products }) {
   const root = useRef(null);
   const flip = useRef(null);
@@ -47,8 +49,8 @@ export default function DropGrid({ products }) {
 
   return <section className="dropGrid" id="tienda" ref={root}>
     <header className="gridHead">
-      <h2 className="gridTitle" data-reveal>Productos</h2>
-      <div className="chips" role="tablist" aria-label="Categorías" data-reveal>{filters.map(([value, label]) => <button key={value} role="tab" aria-selected={filter === value} className={`chip ${filter === value ? "isOn" : ""}`} onClick={() => pick(value)}>{label}</button>)}</div>
+      <div className="gridTitleRow" data-reveal><h2 className="gridTitle">Destacados</h2><StudioLink className="textLink" href="/gta-v#catalogo">Ver todo el catálogo <Icon name="arrow" size={18}/></StudioLink></div>
+      <div className="chips" role="tablist" aria-label="Categorías" data-reveal>{filters.filter(([value]) => value === "all" || products.some(product => product.category === value)).map(([value, label]) => <button key={value} role="tab" aria-selected={filter === value} className={`chip ${filter === value ? "isOn" : ""}`} onClick={() => pick(value)}>{label}</button>)}</div>
     </header>
     <div className="gridItems">
       {products.map(product => <article key={product.id} className="gridCard" data-flip-id={product.id} hidden={!shown(product)} style={{ "--tone": product.tone }}>
