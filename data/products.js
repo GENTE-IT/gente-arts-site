@@ -7,10 +7,10 @@
 const base = { game: "gta-v", gameLabel: "GTA V", delivery: "Acceso inmediato tras la activación" };
 
 export const categories = {
-  script: { label: "Script", plural: "Scripts", band: "var(--pacifico)", hex: "#2D6CB3", prefix: "ga_" },
-  map: { label: "Mapeado", plural: "Mapeados", band: "var(--ambar)", hex: "#F3B43C", prefix: "ga_map_" },
-  clothing: { label: "Ropa", plural: "Ropa", band: "var(--coral)", hex: "#E04A3A", prefix: "ga_cl_" },
-  pack: { label: "Pack", plural: "Packs", band: "var(--naranja)", hex: "#EE7B2F", prefix: "ga_pack_" },
+  script: { label: "Script", plural: "Scripts", band: "var(--glitch)", hex: "#0C9397", prefix: "ga_" },
+  map: { label: "Mapeado", plural: "Mapeados", band: "var(--sunset-drive)", hex: "#FA7959", prefix: "ga_map_" },
+  clothing: { label: "Ropa", plural: "Ropa", band: "var(--street-pop)", hex: "#E94E5E", prefix: "ga_cl_" },
+  pack: { label: "Pack", plural: "Packs", band: "var(--mint-pixel)", hex: "#93D2BC", prefix: "ga_pack_" },
 };
 
 const catalog = [

@@ -1,5 +1,6 @@
 "use client";
 
+import Logo from "../brand/Logo";
 import { useRef, useState } from "react";
 import { gsap, useGSAP } from "../motion/gsap";
 
@@ -27,5 +28,5 @@ export default function Loader() {
     mm.add("(prefers-reduced-motion: reduce)", finish);
   }, { scope: root });
   if (done) return null;
-  return <div className="storeLoader" ref={root} aria-hidden="true"><p className="loaderBrand">GENTE<i>.</i>ARTS</p><p className="loaderCount">0</p></div>;
+  return <div className="storeLoader" ref={root} aria-hidden="true"><Logo variant="wordmark" x={42} className="loaderBrand"/><p className="loaderCount">0</p></div>;
 }

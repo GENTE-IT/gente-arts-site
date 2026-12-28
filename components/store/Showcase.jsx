@@ -56,7 +56,7 @@ export default function Showcase({ products }) {
       </div>
       <div className="showcaseCopy" key={product.id}>
         <p className="dropKicker"><strong>{String(index + 1).padStart(2, "0")}</strong> / {String(n).padStart(2, "0")} · {category.plural} · {GAME.label}</p>
-        <h2 className="showcaseName">{product.name.split(" ").map(word => <span key={word}>{word}</span>)}</h2>
+        <h2 className="showcaseName">{product.name}</h2>
         <p className="showcasePrice"><strong>{money(product.price)}</strong><span>★ {product.rating} · {product.reviews} reseñas</span></p>
         <p className="showcaseDesc">{product.description}</p>
         <p className="dropLabel">Incluye</p>

@@ -16,8 +16,8 @@ export default function ProductLike({ product, size = 22, light = false }) {
     onChange={liked => toggleLike(product.id, liked)}
     size={size}
     corner={999}
-    likedColor="#e2693f"
-    idleColor={light ? "#c9cec4" : "var(--muted)"}
+    likedColor="#E94E5E"
+    idleColor={light ? "#93D2BC" : "var(--muted)"}
     pillColor={light ? "#ffffff1f" : "var(--paper-2)"}
     textColor={light ? "#ffffff" : "var(--ink)"}
     label={`Me gusta ${fullName(product)}`}

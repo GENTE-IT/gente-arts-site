@@ -70,7 +70,7 @@ export default function ProductView({ products, id, onClose }) {
         <div className="pvFrame">{products.map(item => <div key={item.id} className="pvSlide" style={{ "--tone": item.tone }}><Media src={item.image} alt={item.name} sizes="(max-width: 900px) 100vw, 46vw" position={item.position} eager/></div>)}</div>
         <div className="pvDetails" key={product.id}>
           <p className="dropKicker"><strong>{String(index + 1).padStart(2, "0")}</strong> / {String(n).padStart(2, "0")} · {category.plural} · {GAME.label}</p>
-          <h2 className="showcaseName" id="pv-title">{product.name.split(" ").map(word => <span key={word}>{word}</span>)}</h2>
+          <h2 className="showcaseName" id="pv-title">{product.name}</h2>
           <p className="showcasePrice"><strong>{money(product.price)}</strong><span>★ {product.rating} · {product.reviews} reseñas</span></p>
           <p className="showcaseDesc">{product.description}</p>
           <p className="dropLabel">Incluye</p>
