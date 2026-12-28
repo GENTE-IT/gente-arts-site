@@ -29,7 +29,7 @@ export default function NumberedRail({ products }) {
 
   return <section className="numRail" id="drop" ref={root}>
     <div className="railStage">
-      <header className="railHead"><p className="dropKicker">Drop 01 · {GAME.label} · Reserva abierta</p><Title small="Siete recursos.">Listos para Leonida</Title><p>Cada uno preparado para el lanzamiento y con soporte del estudio. Desliza y toca uno para verlo de cerca.</p></header>
+      <header className="railHead"><Title small={GAME.label}>Recursos</Title></header>
       <div className="railTrack">
         {products.map((product, index) => <button key={product.id} type="button" onClick={() => openProduct(product.id)} data-cursor="Ver" className="railCard" style={{ "--tone": product.tone, "--tilt": `${(index % 2 ? 1 : -1) * 3}deg` }}>
           <span className="railNum" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>

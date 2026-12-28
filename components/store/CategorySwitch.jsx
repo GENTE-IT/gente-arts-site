@@ -42,7 +42,7 @@ export default function CategorySwitch({ steps }) {
   return <section className="switch" id="pruebalo" ref={root}>
     <div className="switchStage" style={{ "--tone": product.tone }}>
       <span className="switchGhost" aria-hidden="true">{category.plural}</span>
-      <div className="switchCopy"><p className="dropKicker">Pruébalo</p><h2>Un drop,<br/>tres categorías</h2><p>Haz scroll para pasar de mapeados a scripts y ropa. Todo preparado para {GAME.place}, con la misma licencia y el mismo soporte.</p></div>
+      <div className="switchCopy"><h2>Explora por<br/>categoría</h2></div>
       <div className="switchVisual">{steps.map(item => <div key={item.id} className="switchSlide" style={{ "--tone": item.tone }}><Media src={item.image} alt={item.name} sizes="(max-width: 900px) 100vw, 46vw" position={item.position}/></div>)}</div>
       <div className="switchBuy" key={product.id}><h3>{product.name}</h3><p className="switchFw"><i style={{ background: product.tone }}/>{category.label} · {GAME.label}</p><p className="switchPrice">{money(product.price)}</p><button className="button darkButton" onClick={() => add(product)}>Reservar {category.label.toLowerCase()} <Icon name="bag" size={18}/></button></div>
       <div className="switchDots" role="tablist" aria-label="Categoría">{steps.map((item, i) => <button key={item.id} role="tab" aria-selected={i === step} className={i === step ? "isOn" : ""} style={{ "--tone": item.tone }} onClick={() => setStep(i)} aria-label={categoryOf(item).plural}/>)}</div>

@@ -25,8 +25,7 @@ export default function CardFan({ products }) {
       gsap.set(cards, { rotation: 0, y: 140, scale: 0.9, autoAlpha: 0, transformOrigin: "50% 130%" });
       gsap.timeline({ scrollTrigger: { trigger: ".fan", start: "top 80%", once: true } })
         .to(cards, { autoAlpha: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out", stagger: { each: 0.06, from: "center" } }, 0)
-        .to(cards, { rotation: (i) => angle(i), y: (i) => lift(i), duration: 1.1, ease: "back.out(1.4)", stagger: { each: 0.05, from: "center" } }, 0.35)
-        .from(".fanPill", { scale: 0.5, autoAlpha: 0, duration: 0.7, ease: "back.out(1.8)", stagger: 0.15 }, 0.9);
+        .to(cards, { rotation: (i) => angle(i), y: (i) => lift(i), duration: 1.1, ease: "back.out(1.4)", stagger: { each: 0.05, from: "center" } }, 0.35);
       // Un vaivén muy leve para que el abanico no se quede congelado.
       gsap.to(".fan", { rotation: 1.2, duration: 5, ease: "sine.inOut", yoyo: true, repeat: -1, transformOrigin: "50% 160%" });
     });
@@ -34,9 +33,8 @@ export default function CardFan({ products }) {
   }, { scope: root, dependencies: [n] });
 
   return <section className="dropFan" id="hecho" ref={root}>
-    <Title small="Hecho para">Días en {GAME.place}</Title>
+    <Title small={GAME.label}>Colección {GAME.place}</Title>
     <div className="fan">
-      <span className="fanPill fanPillLeft">Preparado para {GAME.label}</span><span className="fanPill fanPillRight">Reserva abierta</span>
       {products.map(product => <article key={product.id} className="fanCard" style={{ "--tone": product.tone }}>
         <div className="fanInner" data-cursor="Ver" onClick={() => openProduct(product.id)}>
           <Media src={product.image} alt="" sizes="(max-width: 700px) 45vw, 240px" position={product.position}/>
@@ -45,7 +43,6 @@ export default function CardFan({ products }) {
         </div>
       </article>)}
     </div>
-    <p className="dropFanCopy">Sin temporadas. Recursos nuevos cuando están listos,<br/>preparados para el lanzamiento de {GAME.label} y con soporte directo del estudio.</p>
     <a className="button darkButton" href="#drop">Explorar el drop <Icon name="down"/></a>
   </section>;
 }

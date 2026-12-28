@@ -32,7 +32,7 @@ export default function LetterHero({ count }) {
 
   return <section className="dropHero" ref={root} aria-label={`GENTE.ARTS, el drop de ${GAME.label}`}>
     <h1 className="dropHeroWord"><span className="srOnly">GENTE.ARTS</span>{LETTERS.map(([letter, image], index) => <span key={index} className="heroLetter" aria-hidden="true" style={{ "--img": `url(${image})` }}>{letter}</span>)}<span className="heroArts" aria-hidden="true">.ARTS</span></h1>
-    <div className="dropHeroMeta"><span>Drop 01 · {GAME.label} · {GAME.place}</span><strong>Scripts, mapeados y ropa para tu servidor en {GAME.city}</strong><span>{count} recursos · Reserva abierta</span></div>
-    <a className="dropScroll" href="#hecho">Scroll</a>
+    <div className="dropHeroMeta"><span>{GAME.label}</span><strong>Scripts, mapeados y ropa para tu servidor</strong><span>{count} recursos · Reserva abierta</span></div>
+    <a className="dropScroll" href="#hecho">Explorar</a>
   </section>;
 }
