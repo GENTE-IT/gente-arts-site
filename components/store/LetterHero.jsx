@@ -39,7 +39,7 @@ export default function LetterHero({ count }) {
     <Logo variant="silueta" x={60} title="" className="heroDupla"/>
     <div className="heroFoot">
       <p>Scripts, mapeados y ropa para tu servidor.</p>
-      <a className="button heroCta" href="#tienda">Ver el drop <span aria-hidden="true">↓</span></a>
+      <a className="button mintButton" href="#tienda">Ver el drop <span aria-hidden="true">↓</span></a>
     </div>
   </section>;
 }

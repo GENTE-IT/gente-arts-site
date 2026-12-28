@@ -1,5 +1,6 @@
 import ProductCatalog from "../../components/ProductCatalog";
-import Media from "../../components/Media";
+import Halftone from "../../components/brand/Halftone";
+import Logo from "../../components/brand/Logo";
 import Icon from "../../components/Icon";
 import ScrollMotion from "../../components/motion/ScrollMotion";
 import { products, fullName, categoryOf } from "../../data/products";
@@ -22,9 +23,9 @@ export async function generateMetadata({ searchParams }) {
 
 export default function GtaVPage() {
   return <main id="contenido">
-    <section className="catalogHero gtaVHero" data-parallax-box>
-      <Media src="/assets/gta-v-hero.jpg" alt="Los Santos de noche" eager parallax={0.1} scale position="50% 45%"/>
-      <div className="catalogHeroShade"/>
+    <section className="catalogHero catalogHeroFlat tone-teal gtaVHero">
+      <Halftone className="halftoneTop"/>
+      <Logo variant="silueta" title="" className="catalogHeroDupla"/>
       <div className="catalogHeroCopy">
         <div><p className="kicker">FiveM · ESX / QBCore</p><h1 data-split>GTA V</h1></div>
         <a href="#catalogo" className="circleArrow" aria-label="Ir al catálogo"><Icon name="down"/></a>
@@ -32,9 +33,9 @@ export default function GtaVPage() {
       <Raya className="heroRaya"/>
     </section>
     <ProductCatalog products={products.filter(product => product.game === "gta-v")}/>
-    <section className="catalogBand" data-parallax-box>
-      <div className="catalogBandMedia" data-img-reveal="left"><Media src="/assets/vinewood-sign.jpg" alt="Vista de Los Santos desde el cartel de Vinewood" sizes="100vw" parallax={0.12} position="50% 40%"/></div>
-      <div className="catalogBandCopy"><h2 data-split>Proyectos a medida</h2><a className="button primaryButton" href={`mailto:${email}?subject=Proyecto%20a%20medida`} data-reveal>Contactar <Icon name="diagonal"/></a></div>
+    <section className="catalogBand catalogBandFlat">
+      <Halftone color="var(--sunset-drive)"/>
+      <div className="catalogBandCopy"><h2 data-split>Proyectos a medida</h2><a className="button mintButton" href={`mailto:${email}?subject=Proyecto%20a%20medida`} data-reveal>Contactar <Icon name="diagonal"/></a></div>
     </section>
     <ScrollMotion/>
   </main>;
