@@ -500,3 +500,5 @@ dialog::backdrop { background: #0d120fb3; backdrop-filter: blur(8px); animation:
   .cardCompat { margin-top: 5px; }
   .cardCompat span { padding: 1px 5px; }
 }
+/* Variante de esquina: los puntos crecen desde abajo a la derecha (portadas y tarjetas). */
+.halftoneCorner { -webkit-mask-image: url("/brand/halftone-corner.svg"); mask-image: url("/brand/halftone-corner.svg"); }

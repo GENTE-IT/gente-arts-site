@@ -1,37 +1,29 @@
 import "./drop.css";
 import StoreProvider from "../components/store/StoreProvider";
 import LetterHero from "../components/store/LetterHero";
-import CardFan from "../components/store/CardFan";
-import Showcase from "../components/store/Showcase";
-import CategorySwitch from "../components/store/CategorySwitch";
-import Lookbook from "../components/store/Lookbook";
-import NumberedRail from "../components/store/NumberedRail";
 import DropGrid from "../components/store/DropGrid";
-import Reviews from "../components/store/Reviews";
+import Showcase from "../components/store/Showcase";
+import Lookbook from "../components/store/Lookbook";
 import Countdown from "../components/store/Countdown";
 import GiantMark from "../components/store/GiantMark";
 import ScrollMotion from "../components/motion/ScrollMotion";
-import { drop, scenes, reviews, switchSteps, dropRating, dropReviews } from "../data/drop";
+import { drop, scenes } from "../data/drop";
 import { email } from "../data/site";
 
 export const metadata = { description: "Scripts, mapeados y ropa para tu servidor en Leonida, en tandas pequeñas. Reserva abierta.", alternates: { canonical: "/" } };
 
 /*
- * Portada: la tienda de una sola página, orientada a GTA VI. Misma estructura que
- * una tienda de drops: portada de letras, abanico, ficha fijada, cambio de categoría,
- * lookbook, carrusel numerado, rejilla, reseñas y cuenta atrás.
+ * Portada: la tienda de una sola página, orientada a GTA VI. Cada recurso aparece
+ * una vez en la rejilla y se detalla en la ficha: portada, drop, ficha, lookbook,
+ * cuenta atrás y cierre.
  */
 export default function Home() {
   return <main id="contenido" className="drop">
     <StoreProvider products={drop}>
     <LetterHero count={drop.length}/>
-    <CardFan products={drop.slice(0, 6)}/>
-    <Showcase products={drop}/>
-    <CategorySwitch steps={switchSteps}/>
-    <Lookbook scenes={scenes}/>
-    <NumberedRail products={drop}/>
     <DropGrid products={drop}/>
-    <Reviews reviews={reviews} rating={dropRating} count={dropReviews}/>
+    <Showcase products={drop}/>
+    <Lookbook scenes={scenes}/>
     <Countdown email={email}/>
     <GiantMark/>
     <ScrollMotion/>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "../motion/gsap";
-import Media from "../Media";
+import ProductCover from "./ProductCover";
 import Icon from "../Icon";
 import { money, useShop } from "../ShopProvider";
 import { categoryOf } from "../../data/products";
@@ -51,13 +51,12 @@ export default function Showcase({ products }) {
   return <section className="showcase" id="ficha" ref={root}>
     <div className="showcaseStage">
       <div className="showcaseVisual" style={{ "--tone": product.tone }} data-cursor="Ver" onClick={() => openProduct(product.id)}>
-        {products.map(item => <div key={item.id} className="showcaseSlide" style={{ "--tone": item.tone }}><Media src={item.image} alt={item.name} sizes="(max-width: 900px) 100vw, 50vw" position={item.position}/></div>)}
-        <span className="showcaseCount" aria-hidden="true">{String(index + 1).padStart(2, "0")}<small>/{String(n).padStart(2, "0")}</small></span>
+        {products.map(item => <div key={item.id} className="showcaseSlide" style={{ "--tone": item.tone }}><ProductCover product={item} size="lg"/></div>)}
       </div>
       <div className="showcaseCopy" key={product.id}>
         <p className="dropKicker"><strong>{String(index + 1).padStart(2, "0")}</strong> / {String(n).padStart(2, "0")} · {category.plural} · {GAME.label}</p>
         <h2 className="showcaseName">{product.name}</h2>
-        <p className="showcasePrice"><strong>{money(product.price)}</strong><span>★ {product.rating} · {product.reviews} reseñas</span></p>
+        <p className="showcasePrice"><strong>{money(product.price)}</strong></p>
         <p className="showcaseDesc">{product.description}</p>
         <p className="dropLabel">Incluye</p>
         <ul className="chips chipsStatic" aria-label="Qué incluye">{product.features.filter(item => !/ESX|QBCore|FiveM/i.test(item)).slice(0, 3).map(item => <li key={item} className="chip">{item}</li>)}</ul>
@@ -67,7 +66,7 @@ export default function Showcase({ products }) {
       </div>
       <nav className="showcaseNav" aria-label="Todos los recursos">
         <button className="iconButton" onClick={() => go(index - 1)} aria-label="Recurso anterior"><Icon name="back" size={18}/></button>
-        <div role="tablist">{products.map((item, i) => <button key={item.id} role="tab" aria-selected={i === index} className={`showcaseTab ${i === index ? "isOn" : ""}`} style={{ "--tone": item.tone }} onClick={() => setIndex(i)} aria-label={item.name}><Media src={item.image} alt="" sizes="72px" position={item.position}/></button>)}</div>
+        <div role="tablist">{products.map((item, i) => <button key={item.id} role="tab" aria-selected={i === index} className={`showcaseTab ${i === index ? "isOn" : ""}`} style={{ "--tone": item.tone }} onClick={() => setIndex(i)} aria-label={item.name}><ProductCover product={item} size="sm"/></button>)}</div>
         <button className="iconButton" onClick={() => go(index + 1)} aria-label="Siguiente recurso"><Icon name="arrow" size={18}/></button>
       </nav>
     </div>

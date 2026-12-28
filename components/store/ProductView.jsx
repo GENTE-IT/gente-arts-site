@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, MOTION_OK } from "../motion/gsap";
 import Dialog from "../Dialog";
-import Media from "../Media";
+import ProductCover from "./ProductCover";
 import Icon from "../Icon";
 import { money, useShop } from "../ShopProvider";
 import { categoryOf } from "../../data/products";
@@ -67,11 +67,11 @@ export default function ProductView({ products, id, onClose }) {
       <button className="pvClose" onClick={onClose} aria-label="Cerrar"><Icon name="close" size={20}/></button>
       <div className="pvNav"><button className="iconButton" onClick={() => go(index - 1)} aria-label="Recurso anterior"><Icon name="back" size={18}/></button><button className="iconButton" onClick={() => go(index + 1)} aria-label="Siguiente recurso"><Icon name="arrow" size={18}/></button></div>
       <div className="pvBody">
-        <div className="pvFrame">{products.map(item => <div key={item.id} className="pvSlide" style={{ "--tone": item.tone }}><Media src={item.image} alt={item.name} sizes="(max-width: 900px) 100vw, 46vw" position={item.position} eager/></div>)}</div>
+        <div className="pvFrame">{products.map(item => <div key={item.id} className="pvSlide" style={{ "--tone": item.tone }}><ProductCover product={item} size="lg"/></div>)}</div>
         <div className="pvDetails" key={product.id}>
           <p className="dropKicker"><strong>{String(index + 1).padStart(2, "0")}</strong> / {String(n).padStart(2, "0")} · {category.plural} · {GAME.label}</p>
           <h2 className="showcaseName" id="pv-title">{product.name}</h2>
-          <p className="showcasePrice"><strong>{money(product.price)}</strong><span>★ {product.rating} · {product.reviews} reseñas</span></p>
+          <p className="showcasePrice"><strong>{money(product.price)}</strong></p>
           <p className="showcaseDesc">{product.description}</p>
           <p className="dropLabel">Incluye</p>
           <ul className="chips chipsStatic" aria-label="Qué incluye">{product.features.filter(item => !/ESX|QBCore|FiveM/i.test(item)).slice(0, 3).map(item => <li key={item} className="chip">{item}</li>)}</ul>
@@ -80,7 +80,7 @@ export default function ProductView({ products, id, onClose }) {
         </div>
       </div>
       {note && <div key={note.id + (note.again ? "b" : "a")} className="pvNote" role="status"><Icon name="check" size={16}/><span>{note.again ? `${note.name} ya estaba en tu cesta.` : `${note.name} reservado.`}</span><button type="button" onClick={toCart}>Ver cesta</button></div>}
-      <div className="pvThumbs" role="tablist" aria-label="Todos los recursos">{products.map((item, i) => <button key={item.id} role="tab" aria-selected={i === index} className={`showcaseTab ${i === index ? "isOn" : ""}`} style={{ "--tone": item.tone }} onClick={() => setIndex(i)} aria-label={item.name}><Media src={item.image} alt="" sizes="72px" position={item.position}/></button>)}</div>
+      <div className="pvThumbs" role="tablist" aria-label="Todos los recursos">{products.map((item, i) => <button key={item.id} role="tab" aria-selected={i === index} className={`showcaseTab ${i === index ? "isOn" : ""}`} style={{ "--tone": item.tone }} onClick={() => setIndex(i)} aria-label={item.name}><ProductCover product={item} size="sm"/></button>)}</div>
     </div>
   </Dialog>;
 }
