@@ -1,23 +1,21 @@
 "use client";
 
 import { useId, useState } from "react";
-import Media from "../Media";
-import Icon from "../Icon";
-import { VI } from "../../data/drop";
+import GraffitiWall from "./GraffitiWall";
+import { useI18n } from "../I18nProvider";
 
 /*
  * Configurador en vivo (demostración de GENTE Studio en la portada).
- * Se toca una notificación de GENTE Notifications sobre una escena del juego: nombre del servidor,
- * color de la paleta, estado, estilo y posición. Cada cambio vuelve a lanzar la notificación.
- * «Publicar» solo simula el último paso: no hay Studio ni conector todavía, y el bloque lo dice.
+ * Una pared de grafiti (GraffitiWall) con la dupla de la marca pintada a spray: los botes eligen el color
+ * y la pieza se vuelve a pintar; la notificación de GENTE Notifications va pegada como un cartel. No se publica nada: no hay Studio ni conector todavía.
  */
 const COLORS = [
-  { id: "mint", label: "Mint Pixel", value: "var(--mint-pixel)", on: "#08121A" },
-  { id: "glitch", label: "Glitch", value: "var(--glitch)", on: "#fff" },
-  { id: "sunset", label: "Sunset Drive", value: "var(--sunset-drive)", on: "#08121A" },
-  { id: "vice", label: "Vice Pink", value: "var(--vice-pink)", on: "#08121A" },
-  { id: "street", label: "Street Pop", value: "var(--street-pop)", on: "#fff" },
-  { id: "deep", label: "Deep Code", value: "var(--deep-code)", on: "#fff" },
+  { id: "mint", label: "Mint Pixel", value: "#93D2BC", on: "#08121A" },
+  { id: "glitch", label: "Glitch", value: "#0C9397", on: "#fff" },
+  { id: "sunset", label: "Sunset Drive", value: "#FA7959", on: "#08121A" },
+  { id: "vice", label: "Vice Pink", value: "#FDA8A1", on: "#08121A" },
+  { id: "street", label: "Street Pop", value: "#E94E5E", on: "#fff" },
+  { id: "west", label: "West Coast", value: "#FFCCA7", on: "#08121A" },
 ];
 const KINDS = [
   { id: "success", label: "Éxito", glyph: "✓", title: "Pago recibido", text: "+2.500 $ en tu cuenta" },
@@ -30,7 +28,7 @@ const CORNERS = [
   { id: "top-left", label: "Arriba a la izquierda" }, { id: "top-right", label: "Arriba a la derecha" },
   { id: "bottom-left", label: "Abajo a la izquierda" }, { id: "bottom-right", label: "Abajo a la derecha" },
 ];
-const STEPS = ["Compra", "Personaliza", "Publica en tu servidor"];
+const SERVER = "Vice RP";
 
 function Choice({ name, legend, options, value, onChange, className = "", render }) {
   return <fieldset className={`liveField ${className}`}>
@@ -44,64 +42,59 @@ function Choice({ name, legend, options, value, onChange, className = "", render
 
 export default function LiveConfigurator() {
   const id = useId();
-  const [server, setServer] = useState("Vice RP");
+  const { t } = useI18n();
+  const L = t.live;
+  const kinds = KINDS.map(kind => ({ ...kind, ...L.kinds[kind.id] }));
+  const styles = STYLES.map(style => ({ ...style, label: L.styles[style.id] }));
+  const corners = CORNERS.map(corner => ({ ...corner, label: L.corners[corner.id] }));
   const [color, setColor] = useState("mint");
   const [kind, setKind] = useState("success");
   const [style, setStyle] = useState("panel");
   const [corner, setCorner] = useState("top-right");
   const [touched, setTouched] = useState(false);
-  const [published, setPublished] = useState(false);
-  const [version, setVersion] = useState(0);
   const [replay, setReplay] = useState(0);
+  const [piece, setPiece] = useState(0);
 
-  const change = setter => value => { setter(value); setTouched(true); setPublished(false); setReplay(n => n + 1); };
+  const change = (setter, repaint) => value => { setter(value); setTouched(true); setReplay(n => n + 1); if (repaint) setPiece(n => n + 1); };
   const tone = COLORS.find(item => item.id === color);
-  const notice = KINDS.find(item => item.id === kind);
-  const name = server.trim() || "Tu servidor";
-  // La compra se da por hecha: el bloque empieza en «Personaliza» y termina al publicar.
-  const step = published ? 4 : touched ? 3 : 2;
+  const notice = kinds.find(item => item.id === kind);
+  const name = SERVER;
+  // La compra se da por hecha: el bloque empieza en «Personaliza». Publicar no se simula: solo se nombra el paso.
+  const step = touched ? 3 : 2;
 
   return <section className="live" id="studio" aria-labelledby={`${id}-title`}>
     <header className="liveHead">
-      <h2 id={`${id}-title`} className="liveTitle"><span>Compra una vez.</span> <span>Hazlo tuyo.</span></h2>
-      <p className="liveLead">Cada producto se personaliza desde GENTE Studio y se actualiza en tu servidor sin tocar código. Pruébalo con esta notificación.</p>
+      <h2 id={`${id}-title`} className="liveTitle"><span>{L.title}</span></h2>
+      <p className="liveLead">{L.lead}</p>
     </header>
 
-    <ol className="liveSteps" aria-label="Cómo funciona">{STEPS.map((label, i) => <li key={label} className={i + 1 < step ? "isDone" : i + 1 === step ? "isOn" : ""}>
+    <ol className="liveSteps" aria-label={L.stepsLabel}>{L.steps.map((label, i) => <li key={label} className={i + 1 < step ? "isDone" : i + 1 === step ? "isOn" : ""}>
       <span className="liveStepMark" aria-hidden="true">{i + 1 < step ? "✓" : i + 1}</span>{label}
-      {i + 1 < step && <span className="srOnly"> (hecho)</span>}
+      {i + 1 < step && <span className="srOnly"> {L.done}</span>}
     </li>)}</ol>
 
     <div className="liveBody">
-      <div className="liveStage" data-corner={corner}>
-        <Media src={VI.hero} alt="" sizes="(max-width: 900px) 100vw, 60vw"/>
-        <span className="liveShade" aria-hidden="true"/>
-        <div key={replay} className={`liveNote liveNote-${style}`} data-corner={corner} style={{ "--note": tone.value, "--note-on": tone.on }} role="status" aria-live="polite">
-          <span className="liveGlyph" aria-hidden="true">{published ? "✓" : notice.glyph}</span>
+      <GraffitiWall color={tone.value} piece={piece}>
+        <div key={replay} className={`liveNote wallSticker liveNote-${style}`} data-corner={corner} style={{ "--note": tone.value, "--note-on": tone.on }} role="status" aria-live="polite">
+          <span className="liveGlyph" aria-hidden="true">{notice.glyph}</span>
           <span className="liveText">
             {style !== "compact" && <span className="liveServer">{name}</span>}
-            <strong>{published ? "Configuración publicada" : notice.title}</strong>
-            {style !== "compact" && <span className="liveMsg">{published ? `${name} · versión ${version}` : notice.text}</span>}
+            <strong>{notice.title}</strong>
+            {style !== "compact" && <span className="liveMsg">{notice.text}</span>}
           </span>
           {style === "panel" && <span className="liveTimer" aria-hidden="true"/>}
         </div>
-      </div>
+      </GraffitiWall>
 
-      <form className="liveControls" onSubmit={event => { event.preventDefault(); setVersion(v => v + 1); setPublished(true); setTouched(true); setReplay(n => n + 1); }}>
-        <label className="liveField liveName"><span className="liveLabel">Nombre del servidor</span>
-          <input value={server} maxLength={18} onChange={event => change(setServer)(event.target.value)} autoComplete="off" spellCheck="false"/>
-        </label>
-        <Choice name={`${id}-color`} legend="Color" options={COLORS} value={color} onChange={change(setColor)} className="liveColors"
-          render={option => <><span className="liveSwatch" style={{ background: option.value }}/><span className="srOnly">{option.label}</span></>}/>
-        <Choice name={`${id}-kind`} legend="Estado" options={KINDS} value={kind} onChange={change(setKind)}/>
-        <Choice name={`${id}-style`} legend="Estilo" options={STYLES} value={style} onChange={change(setStyle)}/>
-        <Choice name={`${id}-corner`} legend="Posición" options={CORNERS} value={corner} onChange={change(setCorner)} className="liveCorners"
+      <div className="liveControls">
+        <Choice name={`${id}-color`} legend={L.spray} options={COLORS} value={color} onChange={change(setColor, true)} className="liveColors"
+          render={option => <><span className="liveCan" style={{ "--can": option.value }} aria-hidden="true"><i className="liveCanCap"/><i className="liveCanLabel"/></span><span className="srOnly">{option.label}</span></>}/>
+        <Choice name={`${id}-kind`} legend={L.state} options={kinds} value={kind} onChange={change(setKind)}/>
+        <Choice name={`${id}-style`} legend={L.style} options={styles} value={style} onChange={change(setStyle)}/>
+        <Choice name={`${id}-corner`} legend={L.position} options={corners} value={corner} onChange={change(setCorner)} className="liveCorners"
           render={option => <><span className="liveCorner" data-corner={option.id}/><span className="srOnly">{option.label}</span></>}/>
-        <div className="liveActions">
-          <button type="submit" className="button primaryButton">Publicar en mi servidor <Icon name="arrow" size={18}/></button>
-          <p className="liveNoteText">Demostración. GENTE Studio llegará pronto.</p>
-        </div>
-      </form>
+        <p className="liveActions liveNoteText">{L.note}</p>
+      </div>
     </div>
   </section>;
 }
