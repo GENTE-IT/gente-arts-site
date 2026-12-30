@@ -1,12 +1,21 @@
+import "../../drop.css";
+import GameHero from "../../../components/GameHero";
 import Media from "../../../components/Media";
 import Halftone from "../../../components/brand/Halftone";
 import StudioLink from "../../../components/StudioLink";
 import Icon from "../../../components/Icon";
 import ScrollMotion from "../../../components/motion/ScrollMotion";
-import Raya from "../../../components/brand/Raya";
+import BoardingPass from "../../../components/store/BoardingPass";
 import { email } from "../../../data/site";
 import { alternates } from "../../../lib/i18n";
 import { getDictionary } from "../../../dictionaries";
+
+// Lo que estamos preparando para GTA VI: una foto por categoría, sin productos todavía.
+const PREP = [
+  { id: "script", tone: "var(--glitch)", image: "/assets/gta-vi-portrait.jpg", position: "50% 30%" },
+  { id: "map", tone: "var(--sunset-drive)", image: "/assets/gta-vi-leonida.jpg", position: "50% 55%" },
+  { id: "clothing", tone: "var(--street-pop)", image: "/assets/gta-vi-palms.jpg", position: "50% 50%" },
+];
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
@@ -18,23 +27,18 @@ export default async function GtaViPage({ params }) {
   const { lang } = await params;
   const t = getDictionary(lang).gtaVI;
   return <main id="contenido">
-    <section className="catalogHero gtaViHero" data-parallax-box>
-      <Media src="/assets/gta-vi-hero.jpg" alt={t.heroAlt} eager parallax={0.1} scale position="50% 30%"/>
-      <div className="catalogHeroShade"/>
-      <div className="catalogHeroCopy"><h1 data-split>GTA VI</h1></div>
-      <Raya className="heroRaya"/>
-    </section>
-    <section className="viComing">
-      <div className="viVisual" data-parallax-box data-img-reveal><Media src="/assets/gta-vi-portrait.jpg" alt={t.portraitAlt} sizes="(max-width: 800px) 100vw, 45vw" parallax={0.08}/></div>
-      <div className="viCopy">
-        <h2 data-split>{t.coming}</h2>
-        <p data-reveal>{t.text}</p>
-        <div className="viActions" data-reveal-group><a className="button primaryButton" href={`mailto:${email}?subject=GTA%20VI`}>{t.ask} <Icon name="diagonal"/></a><StudioLink className="textLink" href="/gta-v">{t.seeV} <Icon name="arrow" size={18}/></StudioLink></div>
-      </div>
+    <GameHero word="GTA VI" images={["/assets/gta-vi-hero.jpg", "/assets/gta-vi-leonida.jpg", "/assets/gta-vi-palms.jpg"]} lead={t.band}/>
+    <BoardingPass email={email}/>
+    <section className="viPrep" aria-labelledby="vi-prep">
+      <h2 id="vi-prep" className="viPrepTitle" data-reveal>{t.prepTitle}</h2>
+      <div className="viPrepGrid">{PREP.map(item => <article key={item.id} className="viPrepCard" style={{ "--tone": item.tone }} data-reveal>
+        <Media src={item.image} alt="" sizes="(max-width: 900px) 100vw, 33vw" position={item.position}/>
+        <div className="viPrepInfo"><h3>{t.prep[item.id]}</h3><span><i/>{t.coming}</span></div>
+      </article>)}</div>
     </section>
     <section className="viBand catalogBandFlat">
       <Halftone color="var(--vice-pink)"/>
-      <div className="viBandCopy"><h2 data-split>{t.band}</h2></div>
+      <div className="viBandCopy"><h2 data-split>{t.bandV}</h2><StudioLink className="textLink" href="/gta-v">{t.seeV} <Icon name="arrow" size={18}/></StudioLink></div>
     </section>
     <ScrollMotion/>
   </main>;

@@ -2,86 +2,72 @@
 
 import { useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "../motion/gsap";
+import Media from "../Media";
 import Icon from "../Icon";
-import StudioLink from "../StudioLink";
-import Halftone from "../brand/Halftone";
-import Rayas from "../brand/Rayas";
-import { categories } from "../../data/products";
-
-const LINES = {
-  script: "Trabajos, inventario, avisos y garajes para que tu servidor funcione.",
-  map: "Interiores y exteriores pensados para rolear.",
-  clothing: "Prendas propias para que tu comunidad tenga estilo.",
-};
+import { useI18n } from "../I18nProvider";
+import { useStore } from "./StoreProvider";
 
 /*
- * Lo que hacemos: una diapositiva por categoría, con su familia de color de la guía.
- * En escritorio la sección se fija y el scroll pasa de una categoría a otra; en móvil o con
- * «reducir movimiento» se ven las tres apiladas. El fondo es siempre el del tema.
+ * Explora por categoría (recuperado de la primera versión): un producto destacado por categoría.
+ * En escritorio la sección se fija y el scroll pasa de una categoría a otra; cambian la palabra
+ * gigante en contorno, la imagen y el producto. En móvil o con «reducir movimiento», los puntos cambian de categoría.
  */
-export default function CategorySwitch({ products }) {
+export default function CategorySwitch({ steps }) {
   const root = useRef(null);
   const trigger = useRef(null);
   const previous = useRef(0);
   const [step, setStep] = useState(0);
-  const steps = Object.entries(categories)
-    .map(([id, category]) => ({ id, ...category, items: products.filter(product => product.category === id) }))
-    .filter(item => item.items.length && LINES[item.id]);
+  const { t, money, category } = useI18n();
+  const { openProduct } = useStore();
   const n = steps.length;
+  const product = steps[step];
+  const current = category(product);
 
   useGSAP(() => {
+    gsap.set(".switchSlide", { autoAlpha: i => (i === 0 ? 1 : 0) });
     gsap.matchMedia().add(`${MOTION_OK} and (min-width: 900px)`, () => {
-      root.current.classList.add("isPinned");
-      gsap.set(".catSlide", { autoAlpha: i => (i === 0 ? 1 : 0) });
-      trigger.current = ScrollTrigger.create({
-        trigger: root.current, start: "top top", end: `+=${n * 70}%`, pin: ".catStage", anticipatePin: 1,
-        onUpdate: self => setStep(gsap.utils.clamp(0, n - 1, Math.floor(self.progress * n))),
-      });
-      return () => { root.current?.classList.remove("isPinned"); gsap.set(".catSlide", { clearProps: "all" }); trigger.current = null; };
+      trigger.current = ScrollTrigger.create({ trigger: root.current, start: "top top", end: `+=${n * 80}%`, pin: ".switchStage", anticipatePin: 1, onUpdate: self => setStep(gsap.utils.clamp(0, n - 1, Math.floor(self.progress * n))) });
+      return () => { trigger.current = null; };
     });
   }, { scope: root, dependencies: [n] });
 
   useGSAP(() => {
-    if (!trigger.current) return;
     const direction = step >= previous.current ? 1 : -1;
     previous.current = step;
-    gsap.utils.toArray(".catSlide").forEach((slide, i) => {
-      if (i === step) {
-        gsap.fromTo(slide, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, overwrite: "auto" });
-        gsap.fromTo(slide.querySelector(".catWord"), { yPercent: 40 * direction, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.8, ease: "power4.out" });
-        gsap.fromTo(slide.querySelectorAll(".catCopy > *"), { y: 16 * direction, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.06, delay: 0.1, ease: "power3.out" });
-        gsap.fromTo(slide.querySelector(".catPanel"), { scale: 0.94, rotate: 2 * direction, autoAlpha: 0 }, { scale: 1, rotate: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out" });
-      } else gsap.to(slide, { autoAlpha: 0, duration: 0.3, overwrite: "auto" });
+    const slides = gsap.utils.toArray(".switchSlide");
+    const mm = gsap.matchMedia();
+    mm.add(MOTION_OK, () => {
+      slides.forEach((slide, i) => (i === step
+        ? gsap.fromTo(slide, { autoAlpha: 0, xPercent: 12 * direction, scale: 1.06 }, { autoAlpha: 1, xPercent: 0, scale: 1, duration: 0.8, ease: "power3.out", overwrite: "auto" })
+        : gsap.to(slide, { autoAlpha: 0, xPercent: -8 * direction, duration: 0.5, ease: "power2.inOut", overwrite: "auto" })));
+      gsap.fromTo(".switchGhost", { x: 80 * direction, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out", overwrite: "auto" });
+      gsap.fromTo(".switchBuy > *", { y: 12 * direction, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.05, ease: "power3.out", overwrite: "auto" });
     });
+    mm.add("(prefers-reduced-motion: reduce)", () => { gsap.set(slides, { autoAlpha: 0 }); gsap.set(slides[step], { autoAlpha: 1 }); });
   }, { scope: root, dependencies: [step] });
 
-  // Los indicadores llevan al tramo de scroll de cada categoría.
+  // Con la sección fijada, los puntos llevan al tramo de scroll de cada categoría; si no, cambian directamente.
   const go = i => {
-    const t = trigger.current;
-    if (!t) return;
-    window.scrollTo({ top: t.start + ((i + 0.5) / n) * (t.end - t.start), behavior: "smooth" });
+    const tr = trigger.current;
+    if (!tr) { setStep(i); return; }
+    window.scrollTo({ top: tr.start + ((i + 0.5) / n) * (tr.end - tr.start), behavior: "smooth" });
   };
 
-  return <section className="cats" id="categorias" ref={root} aria-labelledby="cats-title">
-    <div className="catStage">
-      <header className="catHead">
-        <h2 id="cats-title" className="catTitle">Lo que hacemos</h2>
-        <div className="catSteps" aria-label="Categorías">{steps.map((item, i) => <button key={item.id} type="button" className={i === step ? "isOn" : ""} style={{ "--tone": item.band }} onClick={() => go(i)} aria-current={i === step ? "step" : undefined}><i/>{item.plural}</button>)}</div>
-      </header>
-      <div className="catSlides">{steps.map((item, i) => <article key={item.id} className="catSlide" style={{ "--tone": item.band }} aria-hidden={trigger.current ? i !== step : undefined}>
-        <div className="catCopy">
-          <p className="catWord" aria-hidden="true">{item.plural}</p>
-          <h3 className="srOnly">{item.plural}</h3>
-          <p className="catLine">{LINES[item.id]}</p>
-          <StudioLink className="button primaryButton" href={`/gta-v?cat=${item.id}#catalogo`}>Ver {item.plural.toLowerCase()} <Icon name="arrow" size={18}/></StudioLink>
-        </div>
-        <div className="catPanel">
-          <Halftone corner color="var(--tone)"/>
-          <span className="catCount">{String(item.items.length).padStart(2, "0")}</span>
-          <Rayas size={36} color="var(--tone)"/>
-          <ul className="catNames">{item.items.map(product => <li key={product.id}>{product.name}</li>)}</ul>
-        </div>
-      </article>)}</div>
+  return <section className="switch" id="categorias" ref={root} aria-labelledby="switch-title">
+    <div className="switchStage" style={{ "--tone": product.tone }}>
+      <span className="switchGhost" aria-hidden="true">{current.plural}</span>
+      <h2 id="switch-title" className="switchTitle">{t.switch.title}</h2>
+      <div className="switchVisual">
+        {steps.map(item => <div key={item.id} className="switchSlide"><Media src={item.image} alt={item.name} sizes="(max-width: 900px) 100vw, 34vw" position={item.position}/></div>)}
+      </div>
+      <div className="switchBuy" key={product.id}>
+        <h3>{product.name}</h3>
+        <p className="switchMeta"><i/>{current.label} · {product.gameLabel}</p>
+        <p className="switchLine">{t.switch.lines[product.category]}</p>
+        <p className="switchPrice">{money(product.price)}</p>
+        <button type="button" className="button primaryButton" onClick={() => openProduct(product.id)}>{t.switch.view(current.label)} <Icon name="arrow" size={18}/></button>
+      </div>
+      <div className="switchDots" role="tablist" aria-label={t.switch.label}>{steps.map((item, i) => <button key={item.id} type="button" role="tab" aria-selected={i === step} className={i === step ? "isOn" : ""} style={{ "--tone": item.tone }} onClick={() => go(i)} aria-label={category(item).plural}/>)}</div>
     </div>
   </section>;
 }

@@ -5,6 +5,7 @@ import ShopProvider from "../../components/ShopProvider";
 import ThemeProvider, { themeBootScript } from "../../components/ThemeProvider";
 import I18nProvider from "../../components/I18nProvider";
 import { SiteHeader, SiteFooter } from "../../components/SiteShell";
+import Cursor from "../../components/Cursor";
 import { LOCALES, OG_LOCALE, alternates, hasLocale } from "../../lib/i18n";
 import { getDictionary } from "../../dictionaries";
 
@@ -52,5 +53,5 @@ export default async function RootLayout({ children, params }) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = getDictionary(lang);
-  return <html lang={lang} className={`${archiv.variable} ${plex.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeBootScript }}/></head><body><I18nProvider lang={lang}><ThemeProvider><ShopProvider><a className="skipLink" href="#contenido">{t.common.skip}</a><SiteHeader/>{children}<SiteFooter lang={lang}/></ShopProvider></ThemeProvider></I18nProvider></body></html>;
+  return <html lang={lang} className={`${archiv.variable} ${plex.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeBootScript }}/></head><body><I18nProvider lang={lang}><ThemeProvider><ShopProvider><a className="skipLink" href="#contenido">{t.common.skip}</a><SiteHeader/>{children}<SiteFooter lang={lang}/><Cursor/></ShopProvider></ThemeProvider></I18nProvider></body></html>;
 }

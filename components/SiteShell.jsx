@@ -17,7 +17,7 @@ export function SiteFooter({ lang }) {
     <div className="footerTop">
       <div className="footerBrand" data-reveal><Brand footer/><SocialLinks lang={lang}/></div>
       <div className="footerLinks" data-reveal-group>
-        <div><h3>{t.footer.shop}</h3><StudioLink href="/gta-v">GTA V <Icon name="diagonal" size={14}/></StudioLink><StudioLink href="/gta-vi">GTA VI</StudioLink><StudioLink href="/gta-v#catalogo">{t.footer.catalog}</StudioLink></div>
+        <div><h3>{t.footer.shop}</h3><StudioLink href="/gta-v">GTA V <Icon name="diagonal" size={14}/></StudioLink><StudioLink href="/gta-vi">GTA VI</StudioLink><StudioLink href="/studio">GENTE Studio</StudioLink><StudioLink href="/gta-v#catalogo">{t.footer.catalog}</StudioLink></div>
         <div><h3>{t.footer.support}</h3><StudioLink href="/support">{t.footer.support}</StudioLink><StudioLink href="/support#docs">{t.footer.docs}</StudioLink><StudioLink href="/support#licencias">{t.footer.licenses}</StudioLink><a href={`mailto:${email}`}><code>{email}</code></a></div>
       </div>
     </div>

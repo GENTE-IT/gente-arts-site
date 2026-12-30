@@ -2,7 +2,6 @@
 
 import { createContext, useCallback, useContext, useState } from "react";
 import ProductView from "./ProductView";
-import Cursor from "./Cursor";
 import Loader from "./Loader";
 
 const StoreContext = createContext(null);
@@ -15,7 +14,6 @@ export default function StoreProvider({ products, children }) {
   return <StoreContext.Provider value={{ products, current, openProduct, closeProduct }}>
     <Loader/>
     {children}
-    <Cursor/>
     {current && <ProductView products={products} id={current} onClose={closeProduct}/>}
   </StoreContext.Provider>;
 }

@@ -1,6 +1,6 @@
-import StudioLink from "../../../components/StudioLink";
 import Icon from "../../../components/Icon";
 import Raya from "../../../components/brand/Raya";
+import SupportSearch from "../../../components/SupportSearch";
 import ScrollMotion from "../../../components/motion/ScrollMotion";
 import { products } from "../../../data/products";
 import { email, socials } from "../../../data/site";
@@ -23,22 +23,22 @@ export default async function Support({ params }) {
   const { lang } = await params;
   const { t, category, deps, date } = i18n(lang);
   const s = t.support;
-  const sections = [["faq", s.nav.faq], ["docs", s.nav.docs], ["contacto", s.nav.contact], ["licencias", s.nav.licenses]];
+  const tiles = [["faq", "plus"], ["docs", "monitor"], ["contacto", "mail"], ["licencias", "check"]];
   return <main id="contenido" className="helpPage">
-    <StudioLink className="textLink" href="/" data-reveal="fade"><Icon name="back" size={16}/> {s.back}</StudioLink>
     <div className="helpIntro">
-      <h1 data-split>{s.title}</h1>
+      <h1 data-split>{s.heading}</h1>
       <p data-reveal>{s.lead}</p>
-      <nav className="supportNav" aria-label={s.title} data-reveal>{sections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
+      <div data-reveal><SupportSearch/></div>
     </div>
+    <nav className="supportTiles" aria-label={s.title} data-reveal-group>{tiles.map(([id, icon]) => <a key={id} href={`#${id}`}><span><Icon name={icon} size={20}/></span><strong>{s.tiles[id][0]}</strong><small>{s.tiles[id][1]}</small></a>)}</nav>
 
-    <section className="helpLayout" id="faq"><div data-reveal><h2>{s.faqTitle}</h2></div><div className="faqList" data-reveal-group>{s.faq.map(([question, answer]) => <details key={question}><summary>{question}<Icon name="plus" size={18}/></summary><p>{answer}</p></details>)}</div></section>
+    <section className="helpLayout" id="faq" data-search-group><div data-reveal><h2>{s.faqTitle}</h2></div><div className="faqList" data-reveal-group>{s.faq.map(([question, answer]) => <details key={question} data-search><summary>{question}<Icon name="plus" size={18}/></summary><p>{answer}</p></details>)}</div></section>
 
-    <section className="helpLayout" id="docs">
+    <section className="helpLayout" id="docs" data-search-group>
       <div data-reveal><h2>{s.docsTitle}</h2><p className="helpLead">{s.docsLead}</p></div>
       <div className="docsList" data-reveal-group>{products.map(product => {
         const kind = category(product);
-        return <details key={product.id} className="docItem" id={`docs-${product.id}`}>
+        return <details key={product.id} className="docItem" id={`docs-${product.id}`} data-search>
           <summary><span className="docName"><Raya band={kind.band}/>{product.name}</span><span className="docMeta">{kind.label} · v{product.version}</span><Icon name="plus" size={18}/></summary>
           <div className="docBody">
             <dl className="docSpecs">
@@ -55,7 +55,7 @@ export default async function Support({ params }) {
       })}</div>
     </section>
 
-    <section className="helpLayout" id="contacto">
+    <section className="supportBand" id="contacto">
       <div data-reveal><h2>{s.contactTitle}</h2></div>
       <div data-reveal-group><p className="helpLead">{s.contactLead}</p><div className="supportActions"><a className="button darkButton" href={discord.href} target="_blank" rel="noopener noreferrer">{s.discord} <Icon name="discord" size={18}/></a><a className="button outlineButton" href={`mailto:${email}`}>{s.email} <Icon name="diagonal"/></a></div></div>
     </section>

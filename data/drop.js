@@ -1,7 +1,6 @@
-// Datos de la tienda de una página (/tienda): el drop 01 orientado a GTA VI.
-// Los recursos del catálogo se presentan como la tanda preparada para Leonida,
-// con las imágenes oficiales de GTA VI que ya usa el sitio. Valoraciones,
-// reseñas y escenas son datos de muestra, como los precios y los likes.
+// Datos de la portada: el catálogo real (cada producto con su juego; de momento, GTA V) más valoraciones
+// y color por categoría. GTA VI solo se presenta (abanico y su página) con sus imágenes oficiales.
+// Valoraciones, reseñas y escenas son datos de muestra, como los precios y los likes.
 import { products, categoryOf } from "./products";
 
 export const GAME = { id: "gta-vi", label: "GTA VI", place: "Leonida", city: "Vice City" };
@@ -25,13 +24,14 @@ const extras = {
   "urban-wear": { rating: 4.8, reviews: 112, image: VI.portrait, position: "50% 20%" },
 };
 
-export const drop = products.map(product => ({ ...product, ...extras[product.id], game: GAME.id, gameLabel: GAME.label, compat: [GAME.label], tone: categoryOf(product).hex }));
+export const drop = products.map(product => ({ ...product, rating: extras[product.id]?.rating, reviews: extras[product.id]?.reviews, tone: categoryOf(product).hex }));
 export const dropRating = (drop.reduce((sum, product) => sum + product.rating * product.reviews, 0) / drop.reduce((sum, product) => sum + product.reviews, 0)).toFixed(1);
 export const dropReviews = drop.reduce((sum, product) => sum + product.reviews, 0);
 export const byId = id => drop.find(product => product.id === id);
 
 // «Pruébalo»: un drop, tres categorías. El scroll pasa de una a otra.
-export const switchSteps = ["skyline-villa", "velocity-mechanic", "urban-wear"].map(byId);
+// Explora por categoría: un producto por categoría, con su foto de ambiente.
+export const switchSteps = ["velocity-mechanic", "skyline-villa", "urban-wear"].map(id => ({ ...byId(id), image: extras[id].image, position: extras[id].position }));
 
 // Lookbook: un día en Leonida, una escena por imagen. x/y sitúan el punto de reserva.
 export const scenes = [

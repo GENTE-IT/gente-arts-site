@@ -16,7 +16,8 @@ import LanguageSelect, { chooseLanguage, pathIn } from "./LanguageSelect";
 import { useI18n } from "./I18nProvider";
 import { LOCALES, LOCALE_NAMES, stripLocale } from "../lib/i18n";
 
-const PATHS = ["/", "/gta-v", "/gta-vi", "/support"];
+// La portada no va en el menú: se llega pulsando el logotipo.
+const PATHS = ["/gta-v", "/gta-vi", "/studio", "/support"];
 
 /*
  * Cabecera a todo el ancho. Logotipo a la izquierda, secciones en texto
@@ -27,7 +28,8 @@ export default function Navigation() {
   const { lang, t } = useI18n();
   const fullPath = usePathname();
   const pathname = stripLocale(fullPath);
-  const links = PATHS.map(path => [path, path === "/" ? t.nav.home : path === "/support" ? t.nav.support : path === "/gta-v" ? "GTA V" : "GTA VI"]);
+  const NAMES = { "/gta-v": "GTA V", "/studio": "Studio", "/gta-vi": "GTA VI", "/support": t.nav.support };
+  const links = PATHS.map(path => [path, NAMES[path]]);
   const header = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const { cart, openCart } = useShop();
@@ -45,7 +47,7 @@ export default function Navigation() {
       onUpdate: self => { if (self.direction === 1 && self.scroll() > 320 && self.getVelocity() > 600) show(-100); else if (self.direction === -1) show(0); },
     });
   }, { scope: header });
-  const current = href => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const current = href => pathname === href || pathname.startsWith(href + "/");
   return <header className="siteHeader" ref={header}>
     <Brand/>
     <nav className="desktopNav" aria-label={t.nav.main}><ul>{links.map(([href, label]) => <li key={href}><StudioLink href={href} aria-current={current(href) ? "page" : undefined}>{label}{href === "/gta-vi" && <span className="navDot" aria-hidden="true"/>}</StudioLink></li>)}</ul></nav>

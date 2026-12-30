@@ -5,7 +5,7 @@ import Icon from "../Icon";
 import { useI18n } from "../I18nProvider";
 
 // Reseñas de servidores (DE EJEMPLO, lo dicen en pantalla: sustituir por reseñas reales antes de abrir la tienda).
-// Carrusel de tarjetas verticales: se desliza con el dedo, la rueda o las flechas.
+// Carrusel de tarjetas verticales: enseña siempre tarjetas enteras (3, 2 o 1 según el ancho) y avanza de página en página.
 export default function Reviews({ reviews, rating, count }) {
   const { t } = useI18n();
   const r = t.reviews;
@@ -22,9 +22,9 @@ export default function Reviews({ reviews, rating, count }) {
   useEffect(() => { update(); window.addEventListener("resize", update); return () => window.removeEventListener("resize", update); }, []);
   const move = dir => {
     const el = track.current;
-    const card = el?.querySelector(".review");
-    if (!card) return;
-    el.scrollBy({ left: dir * (card.offsetWidth + parseFloat(getComputedStyle(el).columnGap || 0)), behavior: "smooth" });
+    if (!el) return;
+    // Una página entera: el ancho visible más el hueco que la separa de la siguiente tarjeta.
+    el.scrollBy({ left: dir * (el.clientWidth + parseFloat(getComputedStyle(el).columnGap || 0)), behavior: "smooth" });
   };
   return <section className="dropReviews" id="resenas" aria-roledescription="carousel" aria-label={r.title}>
     <header className="reviewsHead" data-reveal>

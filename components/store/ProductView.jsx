@@ -5,13 +5,15 @@ import { gsap, useGSAP, MOTION_OK } from "../motion/gsap";
 import Dialog from "../Dialog";
 import ProductCover from "./ProductCover";
 import Icon from "../Icon";
+import StudioLink from "../StudioLink";
+import { formatDate } from "../../data/products";
 import { useShop } from "../ShopProvider";
 import { useI18n } from "../I18nProvider";
-import { GAME } from "../../data/drop";
 
 /*
  * Vista de producto a pantalla completa, sin salir de la tienda: fondo teñido con el color
- * del recurso, imagen grande, flechas, miniaturas y reserva. Las flechas del teclado cambian de recurso.
+ * del recurso sobre cristal, imagen grande, datos, reserva y miniaturas. Las flechas del teclado cambian de recurso.
+ * Bajando dentro de la misma vista: descripción, instalación y cambios, y el recuadro de GENTE Studio.
  */
 export default function ProductView({ products, id, onClose }) {
   const root = useRef(null);
@@ -26,6 +28,10 @@ export default function ProductView({ products, id, onClose }) {
   const text = describe(product);
   const reserved = cart.includes(product.id);
   const go = next => setIndex((next + n) % n);
+  const [tab, setTab] = useState("description");
+  const scroller = useRef(null);
+  // Al cambiar de producto se vuelve arriba y a la primera pestaña.
+  useEffect(() => { setTab("description"); scroller.current?.scrollTo({ top: 0 }); }, [index]);
 
   // El aviso global del sitio queda detrás del diálogo (capa superior), así que la ficha muestra el suyo.
   const reserve = () => { add(product); setNote({ id: product.id, name: product.name, again: reserved }); };
@@ -45,7 +51,7 @@ export default function ProductView({ products, id, onClose }) {
         .fromTo(".pvVeil", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0)
         .fromTo(".pvFrame", { y: 60, scale: 0.94, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.9 }, 0.05)
         .fromTo(".pvDetails > *", { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.05 }, 0.2)
-        .fromTo(".pvClose, .pvNav button, .pvThumbs", { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 0.5, stagger: 0.05 }, 0.4);
+        .fromTo(".pvClose, .pvThumbs", { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 0.5, stagger: 0.05 }, 0.4);
     });
   }, { scope: root });
 
@@ -67,22 +73,34 @@ export default function ProductView({ products, id, onClose }) {
     <div className="pv" ref={root} style={{ "--tone": product.tone }}>
       <div className="pvVeil" aria-hidden="true"/>
       <button className="pvClose" onClick={onClose} aria-label={t.common.close}><Icon name="close" size={20}/></button>
-      <div className="pvNav"><button className="iconButton" onClick={() => go(index - 1)} aria-label={t.showcase.previous}><Icon name="back" size={18}/></button><button className="iconButton" onClick={() => go(index + 1)} aria-label={t.showcase.next}><Icon name="arrow" size={18}/></button></div>
+      <div className="pvScroll" ref={scroller}>
+      <div className="pvStage">
       <div className="pvBody">
         <div className="pvFrame">{products.map(item => <div key={item.id} className="pvSlide" style={{ "--tone": item.tone }}><ProductCover product={item} size="lg"/></div>)}</div>
         <div className="pvDetails" key={product.id}>
-          <p className="dropKicker"><strong>{String(index + 1).padStart(2, "0")}</strong> / {String(n).padStart(2, "0")} · {category.plural} · {GAME.label}</p>
+          <p className="dropKicker">{category.plural} · {product.gameLabel}</p>
           <h2 className="showcaseName" id="pv-title">{product.name}</h2>
-          <p className="showcasePrice"><strong>{money(product.price)}</strong></p>
           <p className="showcaseDesc">{text.description}</p>
-          <p className="dropLabel">{t.view.includes}</p>
-          <ul className="chips chipsStatic" aria-label={t.showcase.includes}>{text.features.filter(item => !/ESX|QBCore|FiveM/i.test(item)).slice(0, 3).map(item => <li key={item} className="chip">{item}</li>)}</ul>
-          <p className="dropLabel">{t.view.version} · <span>{product.version}</span> · {t.view.delivery} · <span>{t.view.deliveryAt(GAME.label)}</span></p>
+          <dl className="pvFacts"><div><dt>{t.view.version}</dt><dd>{product.version}</dd></div><div><dt>{t.view.compatible}</dt><dd>{product.compat.join(" · ")}</dd></div><div><dt>{t.view.delivery}</dt><dd>{t.view.instant}</dd></div></dl>
           <button className={`button darkButton showcaseAdd pvAdd ${reserved ? "isReserved" : ""}`} onClick={reserve} aria-live="polite">{reserved ? <>{t.grid.reserved} <Icon name="check" size={18}/></> : <>{t.grid.reserve} · {money(product.price)} <Icon name="bag" size={18}/></>}</button>
         </div>
       </div>
-      {note && <div key={note.id + (note.again ? "b" : "a")} className="pvNote" role="status"><Icon name="check" size={16}/><span>{note.again ? t.view.already(note.name) : t.view.reserved(note.name)}</span><button type="button" onClick={toCart}>{t.view.seeCart}</button></div>}
       <div className="pvThumbs" role="tablist" aria-label={t.showcase.all}>{products.map((item, i) => <button key={item.id} role="tab" aria-selected={i === index} className={`showcaseTab ${i === index ? "isOn" : ""}`} style={{ "--tone": item.tone }} onClick={() => setIndex(i)} aria-label={item.name}><ProductCover product={item} size="sm"/></button>)}</div>
+      </div>
+      <section className="pvMore" aria-label={t.view.more}>
+        <div className="pvTabs" role="tablist" aria-label={t.view.more}>{["description", "install", "changes"].map(id => <button key={id} type="button" role="tab" id={`pv-tab-${id}`} aria-selected={tab === id} aria-controls="pv-panel" className={tab === id ? "isOn" : ""} onClick={() => setTab(id)}>{t.view.tabs[id]}</button>)}</div>
+        <div className="pvPanel" id="pv-panel" role="tabpanel" aria-labelledby={`pv-tab-${tab}`}>
+          {tab === "description" && <><p>{text.description}</p><ul className="pvList">{text.features.map(item => <li key={item}>{item}</li>)}</ul></>}
+          {tab === "install" && <><ol className="pvSteps">{t.view.steps(product.resource).map(step => <li key={step}>{step}</li>)}</ol><p className="pvDeps">{t.view.dependencies}: <span>{product.dependencies.join(", ")}</span></p></>}
+          {tab === "changes" && <p className="pvChange"><strong>v{product.version}</strong><span>{formatDate(product.updated)}</span><em>{t.view.current}</em></p>}
+        </div>
+        <aside className="pvStudio">
+          <div><h3>{t.view.studioTitle}</h3><p>{t.view.studioText}</p></div>
+          <StudioLink className="button primaryButton" href="/studio">{t.view.studioCta} <Icon name="arrow" size={18}/></StudioLink>
+        </aside>
+      </section>
+      </div>
+      {note && <div key={note.id + (note.again ? "b" : "a")} className="pvNote" role="status"><Icon name="check" size={16}/><span>{note.again ? t.view.already(note.name) : t.view.reserved(note.name)}</span><button type="button" onClick={toCart}>{t.view.seeCart}</button></div>}
     </div>
   </Dialog>;
 }
