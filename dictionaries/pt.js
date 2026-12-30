@@ -17,7 +17,6 @@ const pt = {
   legal: "A GENTE.ARTS é um estúdio independente. Não é afiliada, endossada nem patrocinada pela Rockstar Games, Take-Two Interactive, Cfx.re ou qualquer outro titular dos jogos ou plataformas mencionados. Os nomes de produtos de terceiros são usados apenas para indicar compatibilidade.",
   cart: {
     open: count => `Abrir carrinho, ${count} produtos`,
-    kicker: "Sua seleção",
     title: "Seu carrinho.",
     close: "Fechar carrinho",
     remove: name => `Remover ${name}`,

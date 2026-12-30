@@ -17,7 +17,6 @@ const en = {
   legal: "GENTE.ARTS is an independent studio. It is not affiliated with, endorsed or sponsored by Rockstar Games, Take-Two Interactive, Cfx.re or any other owner of the games or platforms mentioned. Third-party product names are used only to indicate compatibility.",
   cart: {
     open: count => `Open basket, ${count} products`,
-    kicker: "Your selection",
     title: "Your basket.",
     close: "Close basket",
     remove: name => `Remove ${name}`,

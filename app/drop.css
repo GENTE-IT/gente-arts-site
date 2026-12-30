@@ -103,6 +103,12 @@
 @keyframes starPop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
 
 
+/* GENTE Studio */
+.dropStudio { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(32px, 5vw, 80px); width: min(1328px, 100% - 2 * var(--pad)); margin: 0 auto; padding: var(--block-y) 0; }
+.dropStudioCopy { display: flex; flex-direction: column; align-items: flex-start; }
+.dropStudioCopy .fanLead { margin: var(--space-4) 0 var(--space-6); text-wrap: pretty; }
+@media (max-width: 900px) { .dropStudio { grid-template-columns: minmax(0, 1fr); } }
+
 /* Cierre */
 .giantMark { position: relative; padding: var(--block-y) var(--pad) 30px; text-align: center; overflow: hidden; }
 .giantWord { position: relative; display: inline-block; font-family: var(--font-display); font-weight: 700; font-size: clamp(56px, 13.5vw, 220px); line-height: .9; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.5px var(--hormigon); white-space: nowrap; }
