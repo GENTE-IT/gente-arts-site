@@ -10,7 +10,7 @@ import Rayas from "./brand/Rayas";
  * Inicio y Fin recorren las opciones; Enter elige; Esc o un clic fuera lo cierran.
  * La opción elegida lleva las tres rayas de la marca.
  */
-export default function Select({ label, value, options, onChange, className = "" }) {
+export default function Select({ label, value, options, onChange, className = "", renderValue }) {
   const id = useId();
   const root = useRef(null);
   const list = useRef(null);
@@ -44,7 +44,7 @@ export default function Select({ label, value, options, onChange, className = ""
   return <div className={`select ${open ? "isOpen" : ""} ${className}`} ref={root}>
     {label && <span className="selectLabel" id={`${id}-label`}>{label}</span>}
     <button type="button" className="selectButton" aria-haspopup="listbox" aria-expanded={open} aria-labelledby={`${id}-label ${id}-value`} onClick={() => (open ? setOpen(false) : show())} onKeyDown={onButtonKey}>
-      <span id={`${id}-value`}>{current?.label}</span><Icon name="chevron" size={16}/>
+      <span id={`${id}-value`}>{renderValue ? renderValue(current) : current?.label}</span><Icon name="chevron" size={16}/>
     </button>
     {open && <ul className="selectList" role="listbox" ref={list} tabIndex={-1} aria-labelledby={`${id}-label`} aria-activedescendant={`${id}-${active}`} onKeyDown={onListKey}>
       {options.map((option, index) => <li key={option.value} id={`${id}-${index}`} role="option" aria-selected={index === selectedIndex} className={index === active ? "isActive" : ""} onPointerEnter={() => setActive(index)} onClick={() => choose(index)}>

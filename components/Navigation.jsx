@@ -1,8 +1,7 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import JellyRadio from "./reactbits/JellyRadio";
 import { gsap, ScrollTrigger, useGSAP } from "./motion/gsap";
 import Brand from "./Brand";
 import StudioLink from "./StudioLink";
@@ -11,22 +10,34 @@ import Dialog from "./Dialog";
 import { useShop } from "./ShopProvider";
 import SocialLinks from "./SocialLinks";
 import ThemeToggle from "./ThemeToggle";
+import ProfileMenu from "./ProfileMenu";
 import { email } from "../data/site";
+import LanguageSelect, { chooseLanguage, pathIn } from "./LanguageSelect";
+import { useI18n } from "./I18nProvider";
+import { LOCALES, LOCALE_NAMES, stripLocale } from "../lib/i18n";
 
-const links = [["/", "Inicio"], ["/gta-v", "GTA V"], ["/gta-vi", "GTA VI"], ["/ayuda", "Ayuda"]];
+const PATHS = ["/", "/gta-v", "/gta-vi", "/support"];
 
+/*
+ * Cabecera a todo el ancho. Logotipo a la izquierda, secciones en texto
+ * (la actual en negrita) y, a la derecha, idioma, perfil (tema) y cesta, solo con iconos.
+ * En móvil quedan la cesta y el menú; el idioma y el tema pasan al menú.
+ */
 export default function Navigation() {
-  const pathname = usePathname();
-  const router = useRouter();
+  const { lang, t } = useI18n();
+  const fullPath = usePathname();
+  const pathname = stripLocale(fullPath);
+  const links = PATHS.map(path => [path, path === "/" ? t.nav.home : path === "/support" ? t.nav.support : path === "/gta-v" ? "GTA V" : "GTA VI"]);
   const header = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const { cart, openCart } = useShop();
+  // Al añadir un producto, la cesta da un pequeño salto (la clave cambia y la animación vuelve a empezar).
+  const [bump, setBump] = useState(0);
+  const count = useRef(cart.length);
+  useEffect(() => { if (cart.length > count.current) setBump(n => n + 1); count.current = cart.length; }, [cart.length]);
   useEffect(() => { setMenuOpen(false); }, [pathname]);
-  // The jelly chips are buttons, so prefetch what Link would have prefetched.
-  useEffect(() => { links.forEach(([href]) => router.prefetch(href)); }, [router]);
-  const navItems = links.map(([href, label]) => ({ value: href, label: href === "/gta-vi" ? <>{label}<span className="navDot"/></> : label }));
   useGSAP(() => {
-    // Compact header after the first screen; hide on fast downward scroll, show on upward scroll.
+    // Más compacta al hacer scroll; se esconde al bajar rápido y vuelve al subir.
     ScrollTrigger.create({ start: "top -40px", end: "max", toggleClass: { targets: header.current, className: "isScrolled" } });
     const show = gsap.quickTo(header.current, "yPercent", { duration: 0.45, ease: "power3.out" });
     ScrollTrigger.create({
@@ -34,10 +45,28 @@ export default function Navigation() {
       onUpdate: self => { if (self.direction === 1 && self.scroll() > 320 && self.getVelocity() > 600) show(-100); else if (self.direction === -1) show(0); },
     });
   }, { scope: header });
+  const current = href => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   return <header className="siteHeader" ref={header}>
     <Brand/>
-    <nav className="desktopNav" aria-label="Navegación principal"><JellyRadio items={navItems} value={links.some(([href]) => href === pathname) ? pathname : "/"} onChange={href => router.push(href)} ariaLabel="Secciones" chipColor="transparent" activeColor="var(--ink)" textColor="var(--nav-text)" activeTextColor="var(--ink-contrast)" size="md" gap={2} radius={8} swell={0.16} barge={4} shrink={0.04} jelly={1} bounce={0.28} stagger={20} stiffness={560}/></nav>
-    <div className="headerActions"><ThemeToggle/><button className="cartTrigger" onClick={openCart} aria-label={`Abrir cesta, ${cart.length} recursos`}><Icon name="bag" size={17}/><span>{cart.length}</span></button><button className="iconButton menuTrigger" onClick={() => setMenuOpen(true)} aria-label="Abrir menú" aria-haspopup="dialog" aria-expanded={menuOpen}><Icon name="menu"/></button></div>
-    {menuOpen && <Dialog className="menuDialog" labelId="menu-title" onClose={() => setMenuOpen(false)}><div className="menuInner"><div className="menuTop"><p id="menu-title" className="kicker">Explorar</p><button className="iconButton" onClick={() => setMenuOpen(false)} aria-label="Cerrar menú"><Icon name="close"/></button></div><nav aria-label="Navegación móvil">{links.map(([href, label], index) => <StudioLink key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setMenuOpen(false)}><small>0{index + 1}</small>{label}<Icon name="diagonal"/></StudioLink>)}</nav><a className="menuContact" href={`mailto:${email}`}>hola@gente.arts <Icon name="diagonal"/></a><SocialLinks compact className="menuSocial"/></div></Dialog>}
+    <nav className="desktopNav" aria-label={t.nav.main}><ul>{links.map(([href, label]) => <li key={href}><StudioLink href={href} aria-current={current(href) ? "page" : undefined}>{label}{href === "/gta-vi" && <span className="navDot" aria-hidden="true"/>}</StudioLink></li>)}</ul></nav>
+    <div className="headerActions">
+      <LanguageSelect/>
+      <ProfileMenu/>
+      <button type="button" className="headerIcon cartTrigger" onClick={openCart} aria-label={t.cart.open(cart.length)}>
+        <Icon name="bag" size={19}/>
+        {cart.length > 0 && <span key={bump} className="cartBadge" aria-hidden="true">{cart.length}</span>}
+      </button>
+      <button type="button" className="headerIcon menuTrigger" onClick={() => setMenuOpen(true)} aria-label={t.nav.openMenu} aria-haspopup="dialog" aria-expanded={menuOpen}><Icon name="menu"/></button>
+    </div>
+    {menuOpen && <Dialog className="menuDialog" labelId="menu-title" onClose={() => setMenuOpen(false)}><div className="menuInner">
+      <div className="menuTop"><p id="menu-title" className="kicker">{t.nav.explore}</p><button className="iconButton" onClick={() => setMenuOpen(false)} aria-label={t.nav.closeMenu}><Icon name="close"/></button></div>
+      <nav aria-label={t.nav.mobile}>{links.map(([href, label], index) => <StudioLink key={href} href={href} aria-current={current(href) ? "page" : undefined} onClick={() => setMenuOpen(false)}><small>0{index + 1}</small>{label}<Icon name="diagonal"/></StudioLink>)}</nav>
+      <a className="menuContact" href={`mailto:${email}`}>hola@gente.arts <Icon name="diagonal"/></a>
+      <p className="menuLabel">{t.profile.theme}</p>
+      <ThemeToggle/>
+      <p className="menuLabel">{t.language.label}</p>
+      <div className="menuLangs" role="group" aria-label={t.language.label}>{LOCALES.map(code => <a key={code} href={pathIn(fullPath, code)} lang={code} hrefLang={code} aria-current={code === lang} onClick={() => chooseLanguage(code)}>{LOCALE_NAMES[code]}</a>)}</div>
+      <SocialLinks compact className="menuSocial" lang={lang}/>
+    </div></Dialog>}
   </header>;
 }

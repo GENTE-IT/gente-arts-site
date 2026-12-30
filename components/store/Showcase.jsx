@@ -5,8 +5,8 @@ import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "../motion/gsap";
 import ProductCover from "./ProductCover";
 import Rayas from "../brand/Rayas";
 import Icon from "../Icon";
-import { money, useShop } from "../ShopProvider";
-import { categoryOf } from "../../data/products";
+import { useShop } from "../ShopProvider";
+import { useI18n } from "../I18nProvider";
 import { GAME } from "../../data/drop";
 import { useStore } from "./StoreProvider";
 
@@ -22,7 +22,9 @@ export default function Showcase({ products }) {
   const { openProduct } = useStore();
   const n = products.length;
   const product = products[index];
+  const { t, money, category: categoryOf, describe } = useI18n();
   const category = categoryOf(product);
+  const text = describe(product);
 
   useGSAP(() => {
     gsap.set(".showcaseSlide", { autoAlpha: (i) => i === 1 ? 1 : 0 });
@@ -60,15 +62,15 @@ export default function Showcase({ products }) {
         <p className="showcaseCat" style={{ "--cover": category.band }}><Rayas size={16}/>{category.label}</p>
         <h2 className="showcaseName">{product.name}</h2>
         <p className="showcasePrice"><strong>{money(product.price)}</strong></p>
-        <p className="showcaseDesc">{product.description}</p>
-        <ul className="showcaseList" aria-label="Qué incluye">{product.features.filter(item => !/ESX|QBCore|FiveM/i.test(item)).slice(0, 3).map(item => <li key={item}>{item}</li>)}</ul>
-        <p className="showcaseMeta">v{product.version} · Entrega al lanzamiento de {GAME.label}</p>
-        <button className="button primaryButton showcaseAdd" onClick={() => add(product)}>Reservar · {money(product.price)} <Icon name="bag" size={18}/></button>
+        <p className="showcaseDesc">{text.description}</p>
+        <ul className="showcaseList" aria-label={t.showcase.includes}>{text.features.filter(item => !/ESX|QBCore|FiveM/i.test(item)).slice(0, 3).map(item => <li key={item}>{item}</li>)}</ul>
+        <p className="showcaseMeta">v{product.version} · {t.showcase.delivery(GAME.label)}</p>
+        <button className="button primaryButton showcaseAdd" onClick={() => add(product)}>{t.showcase.reserve} · {money(product.price)} <Icon name="bag" size={18}/></button>
       </div>
-      <nav className="showcaseNav" aria-label="Todos los recursos">
-        <button className="iconButton" onClick={() => go(index - 1)} aria-label="Recurso anterior"><Icon name="back" size={18}/></button>
+      <nav className="showcaseNav" aria-label={t.showcase.all}>
+        <button className="iconButton" onClick={() => go(index - 1)} aria-label={t.showcase.previous}><Icon name="back" size={18}/></button>
         <div role="tablist">{products.map((item, i) => <button key={item.id} role="tab" aria-selected={i === index} className={`showcaseTab ${i === index ? "isOn" : ""}`} style={{ "--tone": item.tone }} onClick={() => setIndex(i)} aria-label={item.name}><ProductCover product={item} size="sm"/></button>)}</div>
-        <button className="iconButton" onClick={() => go(index + 1)} aria-label="Siguiente recurso"><Icon name="arrow" size={18}/></button>
+        <button className="iconButton" onClick={() => go(index + 1)} aria-label={t.showcase.next}><Icon name="arrow" size={18}/></button>
       </nav>
     </div>
   </section>;

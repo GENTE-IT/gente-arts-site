@@ -2,14 +2,16 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { products, categoryOf, fullName } from "../data/products";
+import { products, fullName } from "../data/products";
+import { useI18n } from "./I18nProvider";
+import { formatMoney } from "../lib/i18n";
 import { email } from "../data/site";
 import Dialog from "./Dialog";
 import Media from "./Media";
 import Icon from "./Icon";
 
 const ShopContext = createContext(null);
-export const money = value => new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(value);
+export const money = (value, lang = "es") => formatMoney(value, lang);
 export const useShop = () => useContext(ShopContext);
 const validCart = value => Array.isArray(value) ? [...new Set(value)].filter(id => products.some(product => product.id === id)) : [];
 
@@ -20,6 +22,8 @@ export default function ShopProvider({ children }) {
   const [open, setOpen] = useState(false);
   const [notice, setNotice] = useState("");
   const pathname = usePathname();
+  const { t, money, category } = useI18n();
+  const c = t.cart;
 
   useEffect(() => {
     try { setCart(validCart(JSON.parse(localStorage.getItem("gente-cart") || "[]"))); } catch {}
@@ -41,10 +45,10 @@ export default function ShopProvider({ children }) {
   const selected = cart.map(id => products.find(product => product.id === id)).filter(Boolean);
   const add = product => {
     setCart(current => current.includes(product.id) ? current : [...current, product.id]);
-    setNotice(cart.includes(product.id) ? "Este recurso ya está en tu selección." : `${fullName(product)} añadido a tu selección.`);
+    setNotice(cart.includes(product.id) ? c.already : c.added(fullName(product)));
   };
-  const subject = encodeURIComponent("Consulta sobre mi selección GENTE.ARTS");
-  const body = encodeURIComponent("Hola, me gustaría recibir información sobre estos recursos:\n\n" + selected.map(product => "- " + product.name + " · " + product.resource + " v" + product.version).join("\n"));
+  const subject = encodeURIComponent(c.mailSubject);
+  const body = encodeURIComponent(c.mailBody + "\n\n" + selected.map(product => "- " + product.name + " · " + product.resource + " v" + product.version).join("\n"));
   const isLiked = id => liked.includes(id);
   const likeCount = product => (product.likes || 0) + (liked.includes(product.id) ? 1 : 0);
   const toggleLike = (id, next) => setLiked(current => next ? (current.includes(id) ? current : [...current, id]) : current.filter(item => item !== id));
@@ -53,11 +57,11 @@ export default function ShopProvider({ children }) {
     <div className={`toast ${notice ? "toastVisible" : ""}`} role="status" aria-live="polite">{notice && <><Icon name="check"/><span>{notice}</span></>}</div>
     {open && <Dialog onClose={() => setOpen(false)} className="cartDialog" labelId="cart-title">
       <div className="cartInner">
-        <header className="drawerHead"><div><p className="kicker">Tu selección · {String(selected.length).padStart(2, "0")}</p><h2 id="cart-title">Tu cesta.</h2></div><button className="iconButton" onClick={() => setOpen(false)} aria-label="Cerrar cesta"><Icon name="close"/></button></header>
+        <header className="drawerHead"><div><p className="kicker">{c.kicker} · {String(selected.length).padStart(2, "0")}</p><h2 id="cart-title">{c.title}</h2></div><button className="iconButton" onClick={() => setOpen(false)} aria-label={c.close}><Icon name="close"/></button></header>
         {selected.length ? <>
-          <div className="drawerItems">{selected.map(product => <article key={product.id}><Media src={product.image} alt={product.name} sizes="100px"/><div><small>{categoryOf(product).label} · {product.resource}</small><h3>{fullName(product)}</h3><strong>{money(product.price)}</strong></div><button className="iconButton" onClick={() => setCart(current => current.filter(id => id !== product.id))} aria-label={`Quitar ${product.name}`}><Icon name="close" size={16}/></button></article>)}</div>
-          <div className="drawerFooter"><div className="cartTotal"><span>Total de muestra</span><strong>{money(selected.reduce((total, product) => total + product.price, 0))}</strong></div><p>Estamos preparando la apertura. Puedes guardar tu selección y consultar la disponibilidad por email.</p><a className="button darkButton full" href={`mailto:${email}?subject=${subject}&body=${body}`}>Consultar selección <Icon name="diagonal"/></a><small>Las compras y los cobros aún no están habilitados.</small></div>
-        </> : <div className="cartEmpty"><span className="emptyBag"><Icon name="bag" size={36}/></span><h3>Espacio para tus ideas.</h3><p>Explora GTA V y guarda los recursos que te interesan.</p><button className="button darkButton" onClick={() => setOpen(false)}>Seguir explorando <Icon name="arrow"/></button></div>}
+          <div className="drawerItems">{selected.map(product => <article key={product.id}><Media src={product.image} alt={product.name} sizes="100px"/><div><small>{category(product).label} · {product.resource}</small><h3>{fullName(product)}</h3><strong>{money(product.price)}</strong></div><button className="iconButton" onClick={() => setCart(current => current.filter(id => id !== product.id))} aria-label={c.remove(product.name)}><Icon name="close" size={16}/></button></article>)}</div>
+          <div className="drawerFooter"><div className="cartTotal"><span>{c.total}</span><strong>{money(selected.reduce((total, product) => total + product.price, 0))}</strong></div><p>{c.note}</p><a className="button darkButton full" href={`mailto:${email}?subject=${subject}&body=${body}`}>{c.ask} <Icon name="diagonal"/></a><small>{c.disabled}</small></div>
+        </> : <div className="cartEmpty"><span className="emptyBag"><Icon name="bag" size={36}/></span><h3>{c.emptyTitle}</h3><p>{c.emptyText}</p><button className="button darkButton" onClick={() => setOpen(false)}>{c.keepExploring} <Icon name="arrow"/></button></div>}
       </div>
     </Dialog>}
   </ShopContext.Provider>;

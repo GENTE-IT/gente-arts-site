@@ -22,6 +22,9 @@ export default function Icon({ name = "arrow", size = 20, ...props }) {
     discord: <><path d="M8.5 17.5C6 17 4.5 15.5 4.5 15.5c.5-5 2-8.5 2-8.5 2-1 3.5-1 3.5-1l.5 1h3l.5-1s1.5 0 3.5 1c0 0 1.5 3.5 2 8.5 0 0-1.5 1.5-4 2l-1-1.5"/><path d="M8.5 17.5 9.5 16M8 13.5h.01M16 13.5h.01"/></>,
     x: <path d="m4 4 16 16M20 4 4 20"/>,
     sun: <><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></>,
+    globe: <><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></>,
+    user: <><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></>,
+    monitor: <><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/></>,
     moon: <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>,
   };
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>{paths[name] || paths.arrow}</svg>;

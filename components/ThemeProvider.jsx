@@ -1,30 +1,50 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 
 /*
- * Light / dark theme. The choice lives in localStorage ("gente-theme") and is
- * applied as data-theme on <html>. A tiny inline script in the layout applies
- * it before the first paint so there is no flash; this provider only keeps
- * React in sync and exposes the toggle.
+ * Tema: «system» (por defecto, sigue al dispositivo y cambia con él), «light» o «dark».
+ * Una elección manual se guarda en localStorage ("gente-theme"); «system» la borra.
+ * El script del layout aplica data-theme en <html> antes del primer pintado para que no haya destello;
+ * este proveedor mantiene React sincronizado y escucha los cambios del sistema.
  */
-const ThemeContext = createContext({ theme: "light", toggle: () => {} });
-export const useTheme = () => useContext(ThemeContext);
 export const THEME_KEY = "gente-theme";
+const QUERY = "(prefers-color-scheme: dark)";
+const ThemeContext = createContext({ mode: "system", theme: "light", setMode: () => {} });
+export const useTheme = () => useContext(ThemeContext);
+
+const systemTheme = () => (window.matchMedia(QUERY).matches ? "dark" : "light");
 
 export default function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState("dark");
+  const [mode, setModeState] = useState("system");
+  const [theme, setTheme] = useState("light");
+
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+    let stored = null;
+    try { stored = localStorage.getItem(THEME_KEY); } catch {}
+    setModeState(stored === "light" || stored === "dark" ? stored : "system");
+    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   }, []);
-  const toggle = () => setTheme(current => {
-    const next = current === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem(THEME_KEY, next); } catch {}
-    return next;
-  });
-  return <ThemeContext.Provider value={{ theme, toggle }}>{children}</ThemeContext.Provider>;
+
+  // Con «system», la web cambia sola si el usuario cambia el modo del dispositivo.
+  useEffect(() => {
+    if (mode !== "system") return;
+    const media = window.matchMedia(QUERY);
+    const sync = () => { const next = systemTheme(); document.documentElement.dataset.theme = next; setTheme(next); };
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, [mode]);
+
+  const setMode = useCallback(next => {
+    const resolved = next === "system" ? systemTheme() : next;
+    document.documentElement.dataset.theme = resolved;
+    try { if (next === "system") localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, next); } catch {}
+    setModeState(next);
+    setTheme(resolved);
+  }, []);
+
+  return <ThemeContext.Provider value={{ mode, theme, setMode }}>{children}</ThemeContext.Provider>;
 }
 
-// Runs before hydration (see app/layout.js): stored choice, else dark (the manual's default).
-export const themeBootScript = `(function(){try{var t=localStorage.getItem("${THEME_KEY}");if(t!=="light"){t="dark"}document.documentElement.dataset.theme=t}catch(e){}})();`;
+// Se ejecuta antes de hidratar (ver app/[lang]/layout.js): elección guardada o, si no hay, la del sistema.
+export const themeBootScript = `(function(){try{var t=localStorage.getItem("${THEME_KEY}");if(t!=="light"&&t!=="dark"){t=window.matchMedia("${QUERY}").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})();`;

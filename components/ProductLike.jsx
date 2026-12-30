@@ -3,6 +3,7 @@
 import PulseHeart from "./reactbits/PulseHeart";
 import { useShop } from "./ShopProvider";
 import { fullName } from "../data/products";
+import { useI18n } from "./I18nProvider";
 
 /*
  * "Me gusta" for a product. The count starts from the product's seed and the
@@ -10,6 +11,7 @@ import { fullName } from "../data/products";
  */
 export default function ProductLike({ product, size = 22, light = false }) {
   const { isLiked, likeCount, toggleLike } = useShop();
+  const { t } = useI18n();
   return <PulseHeart
     liked={isLiked(product.id)}
     count={likeCount(product)}
@@ -20,6 +22,6 @@ export default function ProductLike({ product, size = 22, light = false }) {
     idleColor={light ? "#93D2BC" : "var(--muted)"}
     pillColor={light ? "#ffffff1f" : "var(--paper-2)"}
     textColor={light ? "#ffffff" : "var(--ink)"}
-    label={`Me gusta ${fullName(product)}`}
+    label={t.like(fullName(product))}
   />;
 }

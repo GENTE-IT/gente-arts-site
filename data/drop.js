@@ -42,12 +42,15 @@ export const scenes = [
   { time: "20:15", title: "Última luz sobre Vice City", id: "skyline-villa", image: VI.sunset, x: "36%", y: "52%" },
 ].map(scene => ({ ...scene, product: byId(scene.id) }));
 
-// Reseñas de servidores que ya usan los recursos en GTA V (muestra).
+// Reseñas de servidores (DE EJEMPLO: sustituir por reseñas reales antes de abrir la tienda). El texto de cada una está en los diccionarios (reviews.quotes).
 export const reviews = [
   { quote: "El taller se instaló en dos minutos y lleva tres meses sin un solo error en consola. Los jugadores lo usan a diario.", author: "Marcos R.", server: "Valencia RP", id: "velocity-mechanic" },
   { quote: "Por fin un inventario que no come frames. Lo pusimos un viernes y el sábado nadie se acordaba del anterior.", author: "Laura G.", server: "Costa Norte", id: "orbit-inventory" },
   { quote: "La villa es el sitio donde pasan las cosas en nuestro servidor. Las colisiones están perfectas: nadie atraviesa paredes.", author: "Iván T.", server: "Los Santos Life", id: "skyline-villa" },
   { quote: "El dispatch llegó documentado hasta el último evento. Lo adaptamos a nuestra policía en una tarde.", author: "Sara M.", server: "Blaine County", id: "pulse-dispatch" },
+  { author: "Diego P.", server: "Ocean Side RP", id: "urban-wear" },
+  { author: "Nerea L.", server: "Vinewood Nights", id: "vespucci-social" },
+  { author: "Álex C.", server: "Sandy Shores", id: "core-garage" },
 ].map(review => ({ ...review, product: byId(review.id) }));
 
 // Siguiente tanda: el viernes que viene a las 18:00, hora local.

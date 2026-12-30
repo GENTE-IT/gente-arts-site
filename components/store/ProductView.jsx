@@ -5,8 +5,8 @@ import { gsap, useGSAP, MOTION_OK } from "../motion/gsap";
 import Dialog from "../Dialog";
 import ProductCover from "./ProductCover";
 import Icon from "../Icon";
-import { money, useShop } from "../ShopProvider";
-import { categoryOf } from "../../data/products";
+import { useShop } from "../ShopProvider";
+import { useI18n } from "../I18nProvider";
 import { GAME } from "../../data/drop";
 
 /*
@@ -21,7 +21,9 @@ export default function ProductView({ products, id, onClose }) {
   const [note, setNote] = useState(null);
   const n = products.length;
   const product = products[index];
+  const { t, money, category: categoryOf, describe } = useI18n();
   const category = categoryOf(product);
+  const text = describe(product);
   const reserved = cart.includes(product.id);
   const go = next => setIndex((next + n) % n);
 
@@ -64,23 +66,23 @@ export default function ProductView({ products, id, onClose }) {
   return <Dialog className="pvDialog" labelId="pv-title" onClose={onClose}>
     <div className="pv" ref={root} style={{ "--tone": product.tone }}>
       <div className="pvVeil" aria-hidden="true"/>
-      <button className="pvClose" onClick={onClose} aria-label="Cerrar"><Icon name="close" size={20}/></button>
-      <div className="pvNav"><button className="iconButton" onClick={() => go(index - 1)} aria-label="Recurso anterior"><Icon name="back" size={18}/></button><button className="iconButton" onClick={() => go(index + 1)} aria-label="Siguiente recurso"><Icon name="arrow" size={18}/></button></div>
+      <button className="pvClose" onClick={onClose} aria-label={t.common.close}><Icon name="close" size={20}/></button>
+      <div className="pvNav"><button className="iconButton" onClick={() => go(index - 1)} aria-label={t.showcase.previous}><Icon name="back" size={18}/></button><button className="iconButton" onClick={() => go(index + 1)} aria-label={t.showcase.next}><Icon name="arrow" size={18}/></button></div>
       <div className="pvBody">
         <div className="pvFrame">{products.map(item => <div key={item.id} className="pvSlide" style={{ "--tone": item.tone }}><ProductCover product={item} size="lg"/></div>)}</div>
         <div className="pvDetails" key={product.id}>
           <p className="dropKicker"><strong>{String(index + 1).padStart(2, "0")}</strong> / {String(n).padStart(2, "0")} · {category.plural} · {GAME.label}</p>
           <h2 className="showcaseName" id="pv-title">{product.name}</h2>
           <p className="showcasePrice"><strong>{money(product.price)}</strong></p>
-          <p className="showcaseDesc">{product.description}</p>
-          <p className="dropLabel">Incluye</p>
-          <ul className="chips chipsStatic" aria-label="Qué incluye">{product.features.filter(item => !/ESX|QBCore|FiveM/i.test(item)).slice(0, 3).map(item => <li key={item} className="chip">{item}</li>)}</ul>
-          <p className="dropLabel">Versión · <span>{product.version}</span> · Entrega · <span>al lanzamiento de {GAME.label}</span></p>
-          <button className={`button darkButton showcaseAdd pvAdd ${reserved ? "isReserved" : ""}`} onClick={reserve} aria-live="polite">{reserved ? <>Reservado <Icon name="check" size={18}/></> : <>Reservar · {money(product.price)} <Icon name="bag" size={18}/></>}</button>
+          <p className="showcaseDesc">{text.description}</p>
+          <p className="dropLabel">{t.view.includes}</p>
+          <ul className="chips chipsStatic" aria-label={t.showcase.includes}>{text.features.filter(item => !/ESX|QBCore|FiveM/i.test(item)).slice(0, 3).map(item => <li key={item} className="chip">{item}</li>)}</ul>
+          <p className="dropLabel">{t.view.version} · <span>{product.version}</span> · {t.view.delivery} · <span>{t.view.deliveryAt(GAME.label)}</span></p>
+          <button className={`button darkButton showcaseAdd pvAdd ${reserved ? "isReserved" : ""}`} onClick={reserve} aria-live="polite">{reserved ? <>{t.grid.reserved} <Icon name="check" size={18}/></> : <>{t.grid.reserve} · {money(product.price)} <Icon name="bag" size={18}/></>}</button>
         </div>
       </div>
-      {note && <div key={note.id + (note.again ? "b" : "a")} className="pvNote" role="status"><Icon name="check" size={16}/><span>{note.again ? `${note.name} ya estaba en tu cesta.` : `${note.name} reservado.`}</span><button type="button" onClick={toCart}>Ver cesta</button></div>}
-      <div className="pvThumbs" role="tablist" aria-label="Todos los recursos">{products.map((item, i) => <button key={item.id} role="tab" aria-selected={i === index} className={`showcaseTab ${i === index ? "isOn" : ""}`} style={{ "--tone": item.tone }} onClick={() => setIndex(i)} aria-label={item.name}><ProductCover product={item} size="sm"/></button>)}</div>
+      {note && <div key={note.id + (note.again ? "b" : "a")} className="pvNote" role="status"><Icon name="check" size={16}/><span>{note.again ? t.view.already(note.name) : t.view.reserved(note.name)}</span><button type="button" onClick={toCart}>{t.view.seeCart}</button></div>}
+      <div className="pvThumbs" role="tablist" aria-label={t.showcase.all}>{products.map((item, i) => <button key={item.id} role="tab" aria-selected={i === index} className={`showcaseTab ${i === index ? "isOn" : ""}`} style={{ "--tone": item.tone }} onClick={() => setIndex(i)} aria-label={item.name}><ProductCover product={item} size="sm"/></button>)}</div>
     </div>
   </Dialog>;
 }

@@ -6,8 +6,7 @@ import Media from "./Media";
 import { Wordmark } from "./brand/Logo";
 import Raya from "./brand/Raya";
 import Icon from "./Icon";
-import { categoryOf, formatDate } from "../data/products";
-import { money } from "./ShopProvider";
+import { useI18n } from "./I18nProvider";
 
 /*
  * The access card: every product is sold as a card you buy, activate and use
@@ -18,6 +17,7 @@ import { money } from "./ShopProvider";
  */
 export default function AccessCard({ product, tilt = true, flipped = false, idle = false, className = "", sizes = "(max-width: 600px) 90vw, 520px", eager = false }) {
   const root = useRef(null);
+  const { t, money, date, category: categoryOf, describe } = useI18n();
   const category = categoryOf(product);
 
   useGSAP((context, contextSafe) => {
@@ -63,11 +63,11 @@ export default function AccessCard({ product, tilt = true, flipped = false, idle
         <div className="cardFace cardBack">
           <header className="cardHead"><Wordmark className="cardWordmark"/><span className="cardMono">{product.resource} · v{product.version}</span></header>
           <div className="cardBackBody">
-            <p className="cardBackLabel">Esta tarjeta incluye</p>
-            <ul>{product.features.map(item => <li key={item}><Icon name="check" size={13}/>{item}</li>)}</ul>
+            <p className="cardBackLabel">{t.card.includes}</p>
+            <ul>{describe(product).features.map(item => <li key={item}><Icon name="check" size={13}/>{item}</li>)}</ul>
             <p className="cardCompat">{product.compat.map(tag => <span key={tag}>{tag}</span>)}</p>
           </div>
-          <footer className="cardFoot cardFootBack"><span className="cardMono">Actualizado {formatDate(product.updated)}</span><span>{product.delivery}</span></footer>
+          <footer className="cardFoot cardFootBack"><span className="cardMono">{t.card.updated(date(product.updated))}</span><span>{t.card.delivery}</span></footer>
           <Raya className="cardRaya"/>
         </div>
       </div>
